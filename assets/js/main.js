@@ -322,4 +322,15 @@
 
   /* ---------- Footer year ---------- */
   $("#year").textContent = new Date().getFullYear();
+  // YouTube: chỉ tải iframe khi bấm phát
+  document.querySelectorAll("[data-yt]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const f = document.createElement("iframe");
+      f.src = `https://www.youtube-nocookie.com/embed/${btn.dataset.yt}?autoplay=1&rel=0`;
+      f.title = btn.getAttribute("aria-label") || "Video";
+      f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      f.allowFullscreen = true;
+      btn.replaceWith(f);
+    });
+  });
 })();

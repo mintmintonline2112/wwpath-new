@@ -240,6 +240,26 @@ h1, h2, h3, h4 { color: var(--color-foreground); text-wrap: balance; }
 
 /* About */
 .vmv { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: var(--space-4xl); }
+.vmv:last-child { margin-bottom: 0; }
+/* Tầm nhìn: video trái – 3 ô phải */
+.vision { display: grid; grid-template-columns: 1.45fr 1fr; gap: 28px; align-items: center; }
+.vision .vmv { grid-template-columns: 1fr; gap: 12px; margin: 0; }
+.vision .vmv__item { display: grid; grid-template-columns: 44px 1fr; column-gap: 18px; align-items: start; padding: 18px 22px; border-top: 1px solid var(--color-border); border-left: 3px solid var(--color-accent); }
+.vision .vmv__item:hover { transform: translateX(4px); }
+.vision .vmv__icon { grid-row: span 2; margin: 0; width: 44px; height: 44px; border-radius: 10px; }
+.vision .vmv__icon .ic { width: 20px; height: 20px; }
+.vision .vmv__item h3 { font-size: 1.1rem; margin-bottom: 4px; }
+.vision .vmv__item p { font-size: .9rem; line-height: 1.55; }
+.vision__video { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius-lg); overflow: hidden; background: var(--color-primary-dark); box-shadow: var(--shadow-lg); }
+.yt { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; cursor: pointer; background: none; }
+.yt img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease); }
+.yt::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(46,32,12,0) 50%, rgba(46,32,12,.45)); }
+.yt:hover img { transform: scale(1.04); }
+.yt__play { position: absolute; z-index: 1; left: 50%; top: 50%; translate: -50% -50%; display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: var(--color-accent); color: var(--color-primary); box-shadow: 0 0 0 12px rgba(255,206,83,.28); transition: transform var(--dur) var(--ease); }
+.yt__play .ic { width: 30px; height: 30px; margin-left: 4px; fill: currentColor; }
+.yt:hover .yt__play { transform: scale(1.08); }
+.yt:focus-visible { outline: 3px solid var(--color-accent); outline-offset: -3px; }
+.vision__video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .vmv__item { padding: 32px; background: #fff; border-radius: var(--radius-lg); border: 1px solid var(--color-border); border-top: 3px solid var(--color-accent); transition: transform var(--dur) var(--ease), box-shadow var(--dur); }
 .vmv__item:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
 .vmv__icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 12px; background: var(--color-primary); color: var(--color-accent); margin-bottom: 18px; }
@@ -300,12 +320,15 @@ h1, h2, h3, h4 { color: var(--color-foreground); text-wrap: balance; }
 /* Chương trình L-1 */
 .section--l1 { background: radial-gradient(800px 420px at 100% 0%, rgba(255,206,83,.16), transparent 60%), linear-gradient(180deg, #FBF7EE, #F4ECDB); }
 .l1__head { display: grid; grid-template-columns: 1.4fr auto; gap: 24px 64px; align-items: end; margin-bottom: 40px; }
+.l1__head > div:first-child { display: contents; }
+.l1__head .h2 { grid-column: 1 / -1; }
+@media (min-width: 1025px) { .l1__head .h2 { font-size: clamp(1.5rem, 2.2vw, 2rem); white-space: nowrap; } }
 .l1__head .h2::after { content: ""; display: block; width: 56px; height: 4px; margin-top: 16px; border-radius: 2px; background: var(--color-accent); }
-.l1__head p { margin-top: 16px; max-width: 680px; font-size: 1.05rem; line-height: 1.7; color: var(--color-muted-fg); }
+.l1__head p { margin-top: 0; max-width: 680px; font-size: 1.05rem; line-height: 1.7; color: var(--color-muted-fg); }
 .l1__cta { display: flex; gap: 12px; flex-wrap: wrap; }
 .l1__types { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 24px; margin-bottom: 24px; }
 .l1__photo { position: relative; min-height: 380px; border-radius: 16px; overflow: hidden; margin: 0; }
-.l1__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.l1__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% 30%; }
 .l1__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgba(46,32,12,.92)); }
 .l1__photo figcaption { position: absolute; z-index: 1; left: 20px; right: 20px; bottom: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .l1__photo figcaption span { padding: 14px 16px; border-radius: 12px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); backdrop-filter: blur(6px); font-size: .82rem; color: rgba(255,255,255,.85); }
@@ -627,13 +650,15 @@ h1, h2, h3, h4 { color: var(--color-foreground); text-wrap: balance; }
   .eco, .posts, .past-events { grid-template-columns: repeat(2, 1fr); }
   .l1__head { grid-template-columns: 1fr; align-items: start; }
   .l1__types { grid-template-columns: 1fr 1fr; }
-  .l1__photo { grid-column: 1 / -1; min-height: 300px; }
+  .l1__photo { grid-column: 1 / -1; min-height: 400px; }
+  .l1__photo img { object-position: 72% 28%; }
   .l1__support { grid-template-columns: 1fr; }
   .l1__support li + li { border-left: 0; border-top: 1px solid rgba(255,255,255,.1); }
   .l1__steps { grid-template-columns: repeat(3, 1fr); row-gap: 24px; }
   .l1__steps::before { display: none; }
   .eco__card--wide { grid-template-columns: 1fr 1fr; }
   .guide-wrap { grid-template-columns: 1fr; }
+  .vision { grid-template-columns: 1fr; }
   .posts--feature { grid-template-columns: 1fr 1fr; }
   .posts--feature .post--big { grid-column: 1 / -1; grid-row: auto; }
   .posts--feature .post:not(.post--big) .post__img { aspect-ratio: 4 / 3; flex: none; min-height: 0; }
@@ -671,8 +696,9 @@ h1, h2, h3, h4 { color: var(--color-foreground); text-wrap: balance; }
   .stats li:nth-child(even)::before { display: block; }
   .stats li:nth-child(n+3) { border-top: 1px solid var(--color-border); }
   .vmv, .eco, .posts, .past-events { grid-template-columns: 1fr; }
+
   .l1__types { grid-template-columns: 1fr; gap: 28px; }
-  .l1__photo { min-height: 240px; }
+  .l1__photo { min-height: 400px; }
   .l1__support li { padding: 20px 18px; }
   .l1__card { padding: 30px 22px 24px; }
   .l1__steps { grid-template-columns: 1fr 1fr; padding: 22px 16px; }
