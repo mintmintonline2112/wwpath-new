@@ -152,35 +152,6 @@
     });
   });
 
-  /* ---------- EB-5 project filter ---------- */
-  const filterBtns = $$(".filter__btn");
-  filterBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      filterBtns.forEach((b) => {
-        const on = b === btn;
-        b.classList.toggle("is-active", on);
-        b.setAttribute("aria-pressed", String(on));
-      });
-      const f = btn.dataset.filter;
-      $$(".project").forEach((p) => p.classList.toggle("is-hidden", f !== "all" && p.dataset.status !== f));
-    });
-  });
-
-  /* ---------- Success stories slider ---------- */
-  const stories = $("#stories");
-  $$("[data-slide]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const card = $(".story", stories);
-      const step = card ? card.getBoundingClientRect().width + 24 : 300;
-      const atEnd = stories.scrollLeft + stories.clientWidth >= stories.scrollWidth - 4;
-      if (btn.dataset.slide === "next") {
-        stories.scrollTo({ left: atEnd ? 0 : stories.scrollLeft + step });
-      } else {
-        stories.scrollBy({ left: -step });
-      }
-    });
-  });
-
   /* ---------- Team (leaders) slider ---------- */
   const leaders = $("#leaders");
   if (leaders) {
