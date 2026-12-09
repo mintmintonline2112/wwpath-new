@@ -161,8 +161,9 @@
     const cards = [...track.children];
     if (!cards.length) return;
     const gap = () => parseFloat(getComputedStyle(track).columnGap) || 0;
-    const step = () => cards[0].getBoundingClientRect().width + gap();
-    const perView = () => Math.max(1, Math.round((track.clientWidth + gap()) / step()));
+    const step = () => cards[0].offsetWidth + gap(); // offsetWidth: không bị ảnh hưởng bởi transform scale
+    const centered = root.hasAttribute("data-center"); // chế độ slide giữa nổi bật
+    const perView = () => (centered ? 1 : Math.max(1, Math.round((track.clientWidth + gap()) / step())));
     const pages = () => Math.max(1, cards.length - perView() + 1);
     const current = () => Math.round(track.scrollLeft / step());
     const goTo = (i) => {
@@ -170,8 +171,9 @@
       track.scrollTo({ left: (((i % n) + n) % n) * step() });
     };
     const syncDots = () => {
-      if (!dotsBox) return;
       const c = Math.min(current(), pages() - 1);
+      if (centered) cards.forEach((card, i) => card.classList.toggle("is-active", i === c));
+      if (!dotsBox) return;
       $$("button", dotsBox).forEach((d, i) => d.setAttribute("aria-selected", String(i === c)));
     };
     const buildDots = () => {
@@ -194,6 +196,12 @@
     track.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(syncDots); }, { passive: true });
     let rt;
     window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(buildDots, 150); });
+    const start = Number(root.dataset.start) || 0;
+    if (start) {
+      track.style.scrollBehavior = "auto";
+      track.scrollLeft = start * step();
+      track.style.scrollBehavior = "";
+    }
     buildDots();
 
     // Tự chạy, dừng khi rê chuột / focus / tab ẩn / giảm chuyển động
