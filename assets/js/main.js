@@ -152,21 +152,30 @@
     });
   });
 
-  /* ---------- Team (leaders) slider ---------- */
-  const leaders = $("#leaders");
-  if (leaders) {
-    const dotsBox = $(".crew__dots");
-    const cards = $$(".leader", leaders);
-    const gap = () => parseFloat(getComputedStyle(leaders).columnGap) || 0;
+  /* ---------- Carousels (đội ngũ, đối tác) ---------- */
+  // Cấu trúc: [data-carousel] > [data-track] (các slide là con trực tiếp) + [data-car="prev|next"] + [data-dots]
+  const reduceCar = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  $$("[data-carousel]").forEach((root) => {
+    const track = $("[data-track]", root);
+    const dotsBox = $("[data-dots]", root);
+    const cards = [...track.children];
+    if (!cards.length) return;
+    const gap = () => parseFloat(getComputedStyle(track).columnGap) || 0;
     const step = () => cards[0].getBoundingClientRect().width + gap();
-    const perView = () => Math.max(1, Math.round(leaders.clientWidth / step()));
+    const perView = () => Math.max(1, Math.round((track.clientWidth + gap()) / step()));
     const pages = () => Math.max(1, cards.length - perView() + 1);
-    const current = () => Math.round(leaders.scrollLeft / step());
+    const current = () => Math.round(track.scrollLeft / step());
     const goTo = (i) => {
       const n = pages();
-      leaders.scrollTo({ left: ((i % n) + n) % n * step() });
+      track.scrollTo({ left: (((i % n) + n) % n) * step() });
+    };
+    const syncDots = () => {
+      if (!dotsBox) return;
+      const c = Math.min(current(), pages() - 1);
+      $$("button", dotsBox).forEach((d, i) => d.setAttribute("aria-selected", String(i === c)));
     };
     const buildDots = () => {
+      if (!dotsBox) return;
       dotsBox.innerHTML = "";
       for (let i = 0; i < pages(); i++) {
         const d = document.createElement("button");
@@ -178,32 +187,28 @@
       }
       syncDots();
     };
-    const syncDots = () => {
-      const c = Math.min(current(), pages() - 1);
-      $$("button", dotsBox).forEach((d, i) => d.setAttribute("aria-selected", String(i === c)));
-    };
-    $$("[data-lead]").forEach((btn) =>
-      btn.addEventListener("click", () => goTo(current() + (btn.dataset.lead === "next" ? 1 : -1)))
+    $$("[data-car]", root).forEach((btn) =>
+      btn.addEventListener("click", () => goTo(current() + (btn.dataset.car === "next" ? 1 : -1)))
     );
     let raf;
-    leaders.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(syncDots); }, { passive: true });
+    track.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(syncDots); }, { passive: true });
     let rt;
     window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(buildDots, 150); });
     buildDots();
 
-    // Tự chạy 5s, dừng khi rê chuột / focus / tab ẩn / người dùng giảm chuyển động
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Tự chạy, dừng khi rê chuột / focus / tab ẩn / giảm chuyển động
+    const delay = Number(root.dataset.autoplay) || 0;
+    if (!delay || reduceCar) return;
     let timer;
-    const slider = leaders.closest(".crew__slider");
-    const play = () => { if (!reduce) { clearInterval(timer); timer = setInterval(() => goTo(current() + 1), 5000); } };
+    const play = () => { clearInterval(timer); timer = setInterval(() => goTo(current() + 1), delay); };
     const stop = () => clearInterval(timer);
-    slider.addEventListener("mouseenter", stop);
-    slider.addEventListener("mouseleave", play);
-    slider.addEventListener("focusin", stop);
-    slider.addEventListener("focusout", play);
+    root.addEventListener("mouseenter", stop);
+    root.addEventListener("mouseleave", play);
+    root.addEventListener("focusin", stop);
+    root.addEventListener("focusout", play);
     document.addEventListener("visibilitychange", () => (document.hidden ? stop() : play()));
     play();
-  }
+  });
 
   /* ---------- Hero background slider ---------- */
   const slides = $$(".hero__slide");
