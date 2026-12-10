@@ -308,6 +308,7 @@ h1, h2, h3, h4 { color: var(--color-foreground); text-wrap: balance; }
 
 /* EB-5 */
 .eb5 { display: grid; grid-template-columns: 1.05fr 1fr; gap: 64px; align-items: center; margin-bottom: var(--space-3xl); }
+@media (min-width: 1025px) { .eb5 { grid-template-columns: 1.3fr 1fr; gap: 48px; } .eb5__intro .h2 { font-size: clamp(1.9rem, 2.7vw, 2.4rem); } }
 .eb5__intro p { margin: 18px 0 28px; font-size: 1.05rem; }
 .eb5__cta { display: flex; gap: 14px; flex-wrap: wrap; }
 .eb5__facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(255,255,255,.14); border-radius: var(--radius-lg); overflow: hidden; border: 1px solid rgba(255,206,83,.25); }
