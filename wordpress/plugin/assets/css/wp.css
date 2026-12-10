@@ -1,0 +1,32 @@
+/* WWP – Trang chủ mới: phần bổ sung riêng cho WordPress (admin bar, Contact Form 7, WWP Insights) */
+
+/* Thanh quản trị khi đăng nhập: đẩy header dính xuống dưới admin bar */
+.admin-bar .header { top: 32px; }
+@media (max-width: 782px) { .admin-bar .header { top: 46px; } }
+@media (max-width: 600px) { .admin-bar .header { top: 0; } }
+
+/* Site đã có thanh liên hệ nổi (giuseart-nav) → ẩn nút gọi/Zalo trùng */
+body:has(.giuseart-nav) .quick { display: none; }
+
+/* WWP Insights: chuyên mục chưa có bài */
+.insights-empty { padding: 48px 24px; border: 1px dashed var(--color-border); border-radius: var(--radius-lg); text-align: center; color: var(--color-muted-fg); background: #fff; }
+
+/* ---------- Contact Form 7 trong khung "Đặt lịch tư vấn riêng" ---------- */
+.form .wpcf7 { margin: 0; }
+.form .wpcf7 form { display: grid; gap: 4px; }
+.form .wpcf7-form-control-wrap { display: block; }
+.form .field .wpcf7-form-control:not(.wpcf7-submit) { width: 100%; }
+.form .wpcf7-not-valid-tip { display: block; margin-top: 4px; font-size: .8rem; color: var(--color-destructive); }
+.form .wpcf7-not-valid { border-color: var(--color-destructive) !important; }
+.form .wpcf7-submit { width: 100%; margin-top: 6px; cursor: pointer; font-family: inherit; }
+.form .wpcf7-submit:disabled { opacity: .7; cursor: progress; }
+.form .wpcf7-spinner { display: none; }
+.form .wpcf7 form.submitting .wpcf7-spinner { display: block; margin: 10px auto 0; visibility: visible; }
+.form .wpcf7 form.init .wpcf7-response-output, .form .wpcf7-response-output:empty { display: none; }
+.form .wpcf7-response-output { margin: 12px 0 0 !important; padding: 10px 14px !important; border-radius: var(--radius-sm); font-size: .9rem; text-align: center; }
+.form .wpcf7 form.sent .wpcf7-response-output { border-color: var(--color-success) !important; color: var(--color-success); background: #F0FDF4; }
+.form .wpcf7 form.invalid .wpcf7-response-output,
+.form .wpcf7 form.unaccepted .wpcf7-response-output,
+.form .wpcf7 form.failed .wpcf7-response-output { border-color: var(--color-destructive) !important; color: var(--color-destructive); background: #FEF2F2; }
+.form__notice { padding: 16px; border-radius: var(--radius-sm); background: var(--color-background); font-size: .92rem; text-align: center; }
+.form__notice a { color: var(--color-primary); text-decoration: underline; }

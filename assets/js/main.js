@@ -14,15 +14,15 @@
   let ticking = false;
   function onScroll() {
     const y = window.scrollY;
-    header.classList.toggle("is-scrolled", y > 10);
-    toTop.classList.toggle("is-visible", y > 600);
+    if (header) header.classList.toggle("is-scrolled", y > 10);
+    if (toTop) toTop.classList.toggle("is-visible", y > 600);
     ticking = false;
   }
   window.addEventListener("scroll", () => {
     if (!ticking) { requestAnimationFrame(onScroll); ticking = true; }
   }, { passive: true });
   onScroll();
-  toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }));
+  if (toTop) toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }));
 
   /* ---------- Mega menu / dropdowns ---------- */
   const navItems = $$(".nav__item.has-mega, .nav__item.has-drop");
@@ -77,18 +77,19 @@
     if (e.key !== "Escape") return;
     const open = navItems.find((i) => i.classList.contains("is-open"));
     if (open) { closeItem(open); $(".nav__link", open).focus(); }
-    if (nav.classList.contains("is-open")) closeDrawer();
+    if (nav && nav.classList.contains("is-open")) closeDrawer();
   });
 
   /* ---------- Mobile drawer ---------- */
   const nav = $("#nav");
   const burger = $("#burger");
   const overlay = $("#navOverlay");
-  const burgerIcon = $("use", burger);
+  const burgerIcon = burger && $("use", burger);
 
   function openDrawer() {
+    if (!nav || !burger) return;
     nav.classList.add("is-open");
-    overlay.hidden = false;
+    if (overlay) overlay.hidden = false;
     burger.setAttribute("aria-expanded", "true");
     burger.setAttribute("aria-label", "Đóng menu");
     burgerIcon.setAttribute("href", "#i-close");
@@ -97,22 +98,23 @@
     document.body.style.overflow = "hidden";
   }
   function closeDrawer() {
+    if (!nav || !burger) { closeAll(); return; }
     nav.classList.remove("is-open");
-    overlay.hidden = true;
+    if (overlay) overlay.hidden = true;
     burger.setAttribute("aria-expanded", "false");
     burger.setAttribute("aria-label", "Mở menu");
     burgerIcon.setAttribute("href", "#i-menu");
     document.body.style.overflow = "";
     closeAll();
   }
-  burger.addEventListener("click", () => (nav.classList.contains("is-open") ? closeDrawer() : openDrawer()));
-  overlay.addEventListener("click", closeDrawer);
+  if (burger) burger.addEventListener("click", () => (nav.classList.contains("is-open") ? closeDrawer() : openDrawer()));
+  if (overlay) overlay.addEventListener("click", closeDrawer);
   mqMobile.addEventListener("change", () => { closeDrawer(); closeAll(); });
 
   // Any link inside the menu closes menus after navigation
   $$(".nav a").forEach((a) => a.addEventListener("click", () => {
     closeAll();
-    if (nav.classList.contains("is-open")) closeDrawer();
+    if (nav && nav.classList.contains("is-open")) closeDrawer();
   }));
 
   /* ---------- Tabs (ARIA, keyboard arrows) ---------- */
@@ -158,6 +160,7 @@
   $$("[data-carousel]").forEach((root) => {
     const track = $("[data-track]", root);
     const dotsBox = $("[data-dots]", root);
+    if (!track) return;
     const cards = [...track.children];
     if (!cards.length) return;
     const gap = () => parseFloat(getComputedStyle(track).columnGap) || 0;
@@ -273,8 +276,9 @@
     $$("[data-count]").forEach(countUp);
   }
 
-  /* ---------- Booking form validation ---------- */
+  /* ---------- Booking form validation (bản HTML tĩnh; trên WordPress form do Contact Form 7 xử lý) ---------- */
   const form = $("#bookingForm");
+  if (form) {
   const status = $(".form__status", form);
   function setError(input, msg) {
     const field = input.closest(".field");
@@ -314,6 +318,7 @@
       status.textContent = "Cảm ơn bạn! Chuyên gia Worldwide Path sẽ liên hệ trong 24 giờ làm việc.";
     }, 900);
   });
+  }
 
   /* ---------- Language toggle (UI only) ---------- */
   $$(".lang button").forEach((b) => b.addEventListener("click", () => {
@@ -321,7 +326,8 @@
   }));
 
   /* ---------- Footer year ---------- */
-  $("#year").textContent = new Date().getFullYear();
+  const year = $("#year");
+  if (year) year.textContent = new Date().getFullYear();
   // YouTube: chỉ tải iframe khi bấm phát
   document.querySelectorAll("[data-yt]").forEach(btn => {
     btn.addEventListener("click", () => {

@@ -1,0 +1,24 @@
+=== Tab "Mail" của Contact Form 7 ===
+
+To:        (email nhận lead của công ty)
+From:      Worldwide Path <wordpress@wwpath.vn>
+Subject:   [Đặt lịch tư vấn] [your-name] – [your-service]
+Reply-To:  [your-email]
+
+Message body:
+----------------------------------------
+Họ và tên:        [your-name]
+Số điện thoại:    [your-phone]
+Email:            [your-email]
+Quan tâm:         [your-service]
+Văn phòng:        [your-office]
+
+Câu hỏi:
+[your-message]
+
+--
+Gửi từ form "Đặt lịch tư vấn riêng" trên trang chủ wwpath.vn
+----------------------------------------
+
+=== Tab "Messages" (gợi ý) ===
+Gửi thành công:  Cảm ơn bạn! Chuyên gia Worldwide Path sẽ liên hệ trong 24 giờ làm việc.

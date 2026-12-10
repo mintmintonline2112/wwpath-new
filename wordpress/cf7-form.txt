@@ -1,0 +1,11 @@
+<div class="form__row">
+<div class="field"><label for="f-name">Họ và tên <span aria-hidden="true">*</span></label>[text* your-name id:f-name autocomplete:name]</div>
+<div class="field"><label for="f-phone">Số điện thoại <span aria-hidden="true">*</span></label>[tel* your-phone id:f-phone autocomplete:tel]</div>
+</div>
+<div class="field"><label for="f-email">Email</label>[email your-email id:f-email autocomplete:email]</div>
+<div class="form__row">
+<div class="field"><label for="f-service">Bạn đang quan tâm</label>[select your-service id:f-service "Tư vấn EB-5" "Tư vấn EB-3" "Tư vấn L-1 / EB-1C" "Tư vấn EB-1A" "Thành lập doanh nghiệp tại Mỹ" "Bất động sản Mỹ" "Định cư châu Âu / Grenada" "Visa đa quốc gia" "Vấn đề khác"]</div>
+<div class="field"><label for="f-office">Văn phòng</label>[select your-office id:f-office "TP. Hồ Chí Minh" "Đà Nẵng" "Tư vấn trực tuyến"]</div>
+</div>
+<div class="field"><label for="f-note">Câu hỏi của bạn</label>[textarea your-message id:f-note x3]</div>
+[submit class:btn class:btn--gold class:btn--block "Nhận tư vấn nhanh"]
