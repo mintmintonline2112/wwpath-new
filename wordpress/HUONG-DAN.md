@@ -44,6 +44,18 @@ Cách B – cPanel: File Manager → `public_html/wp-content/plugins/` → Uploa
 
 - Dán ID form CF7 ở bước 3 → **Lưu cài đặt**.
 
+## Cập nhật Sự kiện & Hội thảo
+
+**Settings → WWP Trang chủ → Sự kiện & Hội thảo**:
+
+- **Sự kiện sắp diễn ra**: mỗi dòng 1 sự kiện theo mẫu
+  `Ngày | Tên sự kiện | Địa điểm | Giờ | Link đăng ký`
+  ví dụ `20/12/2026 | Hội thảo: Đầu tư EB-5 năm 2027 | TP. Hồ Chí Minh | 09:00 | https://wwpath.vn/event-hoi-thao/`.
+  Link để trống → nút "Đăng ký" kéo xuống form tư vấn. Sự kiện qua ngày tự ẩn, tự sắp theo ngày gần nhất.
+- **Sự kiện đã tổ chức**: tự lấy 3 bài mới nhất của chuyên mục đã chọn (mặc định "Event - Hội thảo"). Đăng bài sự kiện kèm ảnh đại diện vào chuyên mục là trang chủ tự cập nhật.
+
+Lưu xong nhớ **LiteSpeed Cache → Purge All**.
+
 ## 5. Xem thử trước (chưa ảnh hưởng trang chủ thật)
 
 1. **Pages → Add New**, tiêu đề "Trang chủ mới" (không cần nhập nội dung).

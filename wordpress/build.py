@@ -69,6 +69,13 @@ def build_template(html):
         "form",
     )
 
+    # 3b. Sự kiện & Hội thảo → sắp diễn ra (Settings) + đã tổ chức (bài trong chuyên mục)
+    html = replace_once(
+        html, r'    <section class="section" id="su-kien">.*?\n    </section>\n',
+        "<?php include __DIR__ . '/parts/events.php'; ?>\n",
+        "Sự kiện",
+    )
+
     # 4. Script: plugin tự nạp main.js; thêm wp_footer()
     html = replace_once(html, r'\s*<script src="assets/js/main\.js" defer></script>', "", "script main.js")
     html = replace_once(html, r"</body>", "<?php wp_footer(); ?>\n</body>", "</body>")

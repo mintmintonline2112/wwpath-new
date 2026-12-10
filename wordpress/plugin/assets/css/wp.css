@@ -29,6 +29,7 @@ body:has(.giuseart-nav) #ast-scroll-top { right: 100px; }
 
 /* ---------- Contact Form 7 trong khung "Đặt lịch tư vấn riêng" ---------- */
 .form .wpcf7 { margin: 0; }
+.form .wpcf7 .hidden-fields-container { display: none; margin: 0; padding: 0; border: 0; }
 .form .wpcf7 form { display: grid; gap: 4px; }
 .form .wpcf7-form-control-wrap { display: block; }
 .form .field .wpcf7-form-control:not(.wpcf7-submit) { width: 100%; }
@@ -46,3 +47,24 @@ body:has(.giuseart-nav) #ast-scroll-top { right: 100px; }
 .form .wpcf7 form.failed .wpcf7-response-output { border-color: var(--color-destructive) !important; color: var(--color-destructive); background: #FEF2F2; }
 .form__notice { padding: 16px; border-radius: var(--radius-sm); background: var(--color-background); font-size: .92rem; text-align: center; }
 .form__notice a { color: var(--color-primary); text-decoration: underline; }
+
+/* ---------- Form CF7 có sẵn của site (class wwp-contact-*, wwp-form-control, wwp-btn-submit) ----------
+   CSS gốc của form nằm trong Astra Child (bị gỡ trên trang chủ mới) → tạo kiểu lại theo giao diện trang chủ. */
+.form .wwp-contact-wrapper { display: grid; gap: 16px; }
+.form .wwp-contact-header { margin: 0; }
+.form .wwp-contact-title { margin: -8px 0 0; font-size: .95rem; color: var(--color-muted-fg); }
+.form .wwp-contact-body { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+.form .wwp-form-group { margin: 0; min-width: 0; }
+/* Họ tên | (Email + SĐT) | Vấn đề quan tâm | Mô tả | Nút gửi */
+.form .wwp-form-group:first-child, .form .wwp-form-group:has(select), .form .wwp-form-group:has(textarea), .form .wwp-form-submit, .form .wwp-privacy-notice { grid-column: 1 / -1; }
+.form .wwp-form-control { display: block; width: 100%; min-height: 48px; margin: 0; padding: 12px 14px; border: 1.5px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-background); color: var(--color-foreground); font: inherit; font-size: 16px; line-height: 1.4; box-shadow: none; transition: border-color var(--dur), box-shadow var(--dur), background var(--dur); }
+.form .wwp-form-control::placeholder { color: #94A3B8; opacity: 1; }
+.form select.wwp-form-control { appearance: none; -webkit-appearance: none; padding-right: 40px; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23432F14' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+.form textarea.wwp-form-control { height: 120px; min-height: 96px; resize: vertical; }
+.form .wwp-form-control:focus { outline: none; border-color: var(--color-primary); background-color: #fff; box-shadow: 0 0 0 3px rgba(255,206,83,.35); }
+.form .wwp-form-submit { margin: 4px 0 0; }
+.form .wwp-btn-submit { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; margin: 0; padding: 12px 26px; border: 0; border-radius: var(--radius-sm); background: var(--color-accent); color: var(--color-primary); font: inherit; font-size: 1rem; font-weight: 700; cursor: pointer; box-shadow: 0 8px 20px rgba(255,206,83,.25); transition: background var(--dur), box-shadow var(--dur); -webkit-appearance: none; appearance: none; }
+.form .wwp-btn-submit:hover, .form .wwp-btn-submit:focus-visible { background: var(--color-accent-hover); box-shadow: 0 10px 26px rgba(255,206,83,.4); }
+/* Dòng đồng ý chính sách trong form trùng với dòng có link bên dưới → ẩn ở trang chủ */
+.form .wwp-privacy-notice { display: none; }
+@media (max-width: 600px) { .form .wwp-contact-body { grid-template-columns: 1fr; } }

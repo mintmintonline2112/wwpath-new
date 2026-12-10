@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WWP – Trang chủ mới
  * Description: Giao diện trang chủ mới của Worldwide Path dưới dạng mẫu trang (page template), kèm tuỳ chọn dùng header + footer mới cho toàn site. Bài viết WWP Insights lấy từ chuyên mục có sẵn, form đặt lịch dùng Contact Form 7.
- * Version:     1.1.2
+ * Version:     1.2.0
  * Author:      Worldwide Path
  * Text Domain: wwp-home
  * Requires PHP: 7.4
@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'WWP_HOME_VERSION', '1.1.2' );
+define( 'WWP_HOME_VERSION', '1.2.0' );
 define( 'WWP_HOME_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WWP_HOME_URL', plugin_dir_url( __FILE__ ) );
 define( 'WWP_HOME_TEMPLATE', 'wwp-home-template' );
@@ -153,6 +153,61 @@ function wwp_home_tabs() {
 	);
 }
 
+/** Slug chuyên mục mặc định: 4 tab Insights + "Sự kiện đã tổ chức". */
+function wwp_home_cat_defaults() {
+	$defaults = array();
+	foreach ( wwp_home_tabs() as $tab => $info ) {
+		$defaults[ $tab ] = $info['default'];
+	}
+	$defaults['events'] = 'event-hoi-thao';
+	return $defaults;
+}
+
+/** Ô "Sự kiện sắp diễn ra" mặc định (khi chưa lưu cài đặt). */
+function wwp_home_events_default() {
+	return "20/12/2026 | Hội thảo: Đầu tư EB-5 năm 2027 | TP. Hồ Chí Minh | 09:00\n"
+		. "10/01/2027 | Gặp gỡ luật sư di trú Mỹ – EB-1A & EB-1C | Đà Nẵng | 14:00\n"
+		. "24/01/2027 | Webinar: An cư & giáo dục cho con tại Mỹ | Trực tuyến | 20:00";
+}
+
+/**
+ * Sự kiện sắp diễn ra, đọc từ cài đặt. Mỗi dòng:
+ *   Ngày (dd/mm/yyyy) | Tên sự kiện | Địa điểm | Giờ | Link đăng ký (không bắt buộc)
+ * Sự kiện đã qua ngày tự ẩn; sắp xếp theo ngày gần nhất.
+ */
+function wwp_home_upcoming_events() {
+	$settings = wwp_home_settings();
+	$raw      = isset( $settings['events'] ) ? $settings['events'] : wwp_home_events_default();
+	$today    = current_time( 'Y-m-d' );
+	$host     = wp_parse_url( home_url(), PHP_URL_HOST );
+	$out      = array();
+	foreach ( preg_split( '/\r\n|\r|\n/', (string) $raw ) as $line ) {
+		$cols = array_map( 'trim', explode( '|', $line ) );
+		if ( count( $cols ) < 2 || ! preg_match( '#^(\d{1,2})/(\d{1,2})/(\d{4})$#', $cols[0], $d ) ) {
+			continue;
+		}
+		$date = sprintf( '%04d-%02d-%02d', $d[3], $d[2], $d[1] );
+		if ( $date < $today ) {
+			continue;
+		}
+		$link  = ( isset( $cols[4] ) && '' !== $cols[4] ) ? $cols[4] : '#lien-he';
+		$out[] = array(
+			'date'     => $date,
+			'day'      => sprintf( '%02d', $d[1] ),
+			'month'    => sprintf( '%02d', $d[2] ),
+			'title'    => $cols[1],
+			'place'    => isset( $cols[2] ) ? $cols[2] : '',
+			'time'     => isset( $cols[3] ) ? $cols[3] : '',
+			'link'     => $link,
+			'external' => 0 === strpos( $link, 'http' ) && false === strpos( $link, (string) $host ),
+		);
+	}
+	usort( $out, function ( $a, $b ) {
+		return strcmp( $a['date'], $b['date'] );
+	} );
+	return $out;
+}
+
 function wwp_home_settings() {
 	$saved = get_option( WWP_HOME_OPTION, array() );
 	return is_array( $saved ) ? $saved : array();
@@ -164,11 +219,11 @@ function wwp_home_tab_category( $tab ) {
 	if ( ! empty( $settings[ 'cat_' . $tab ] ) ) {
 		return (int) $settings[ 'cat_' . $tab ];
 	}
-	$tabs = wwp_home_tabs();
-	if ( empty( $tabs[ $tab ]['default'] ) ) {
+	$defaults = wwp_home_cat_defaults();
+	if ( empty( $defaults[ $tab ] ) ) {
 		return 0;
 	}
-	$term = get_category_by_slug( $tabs[ $tab ]['default'] );
+	$term = get_category_by_slug( $defaults[ $tab ] );
 	return $term ? (int) $term->term_id : 0;
 }
 
@@ -181,10 +236,11 @@ add_action( 'admin_init', function () {
 		'type'              => 'array',
 		'sanitize_callback' => function ( $input ) {
 			$clean = array();
-			foreach ( array_keys( wwp_home_tabs() ) as $tab ) {
+			foreach ( array_keys( wwp_home_cat_defaults() ) as $tab ) {
 				$clean[ 'cat_' . $tab ] = isset( $input[ 'cat_' . $tab ] ) ? absint( $input[ 'cat_' . $tab ] ) : 0;
 			}
 			$clean['cf7_id']      = isset( $input['cf7_id'] ) ? sanitize_text_field( $input['cf7_id'] ) : '';
+			$clean['events']      = isset( $input['events'] ) ? sanitize_textarea_field( $input['events'] ) : '';
 			$clean['header_mode'] = ( isset( $input['header_mode'] ) && 'all' === $input['header_mode'] ) ? 'all' : 'off';
 			return $clean;
 		},
@@ -234,6 +290,37 @@ function wwp_home_settings_page() {
 						</td>
 					</tr>
 				<?php endforeach; ?>
+			</table>
+
+			<h2>Sự kiện &amp; Hội thảo</h2>
+			<table class="form-table" role="presentation">
+				<tr>
+					<th scope="row"><label for="wwp-events">Sự kiện sắp diễn ra</label></th>
+					<td>
+						<textarea id="wwp-events" class="large-text code" rows="8" name="<?php echo esc_attr( WWP_HOME_OPTION ); ?>[events]"><?php echo esc_textarea( isset( $settings['events'] ) ? $settings['events'] : wwp_home_events_default() ); ?></textarea>
+						<p class="description">Mỗi dòng 1 sự kiện: <code>Ngày | Tên sự kiện | Địa điểm | Giờ | Link đăng ký</code><br />
+						Ví dụ: <code>20/12/2026 | Hội thảo: Đầu tư EB-5 năm 2027 | TP. Hồ Chí Minh | 09:00 | https://wwpath.vn/event-hoi-thao/</code><br />
+						Link để trống → nút “Đăng ký” trỏ tới form tư vấn trên trang chủ. Sự kiện đã qua ngày tự ẩn, tự sắp theo ngày gần nhất.</p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="wwp-cat-events">Sự kiện đã tổ chức</label></th>
+					<td>
+						<?php
+						wp_dropdown_categories( array(
+							'name'              => WWP_HOME_OPTION . '[cat_events]',
+							'id'                => 'wwp-cat-events',
+							'selected'          => wwp_home_tab_category( 'events' ),
+							'hierarchical'      => true,
+							'show_count'        => true,
+							'hide_empty'        => false,
+							'show_option_none'  => '— Chọn chuyên mục —',
+							'option_none_value' => 0,
+						) );
+						?>
+						<p class="description">Hiện 3 bài mới nhất (ảnh đại diện + tiêu đề) của chuyên mục này. Đăng bài sự kiện mới vào chuyên mục là trang chủ tự cập nhật.</p>
+					</td>
+				</tr>
 			</table>
 
 			<h2>Form “Đặt lịch tư vấn riêng” (Contact Form 7)</h2>

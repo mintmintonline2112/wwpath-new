@@ -387,11 +387,12 @@ p, small, figcaption, blockquote { text-wrap: balance; }
 
 /* Posts */
 .posts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.posts--feature { grid-template-columns: 1.6fr 1fr; }
+/* Ảnh đại diện bài viết là 16:9 (có chữ trên ảnh) → giữ nguyên tỉ lệ, không cắt; cột trái rộng hơn để 2 bên cao bằng nhau */
+.posts--feature { grid-template-columns: 2.3fr 1fr; }
 .posts--feature .post--big { grid-row: span 2; }
 .post { position: relative; display: flex; flex-direction: column; border-radius: var(--radius-lg); overflow: hidden; background: #fff; border: 1px solid var(--color-border); transition: box-shadow var(--dur), transform var(--dur) var(--ease); }
 .post:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
-.posts--feature .post:not(.post--big) .post__img { aspect-ratio: auto; flex: 1 1 auto; min-height: 170px; }
+.posts--feature .post__img { aspect-ratio: 16/9; flex: none; }
 .posts--feature .post:not(.post--big) .post__body { padding: 16px 20px 18px; gap: 6px; }
 .post__img { position: relative; aspect-ratio: 16/9; overflow: hidden; background: var(--color-muted); }
 .post__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease); }
@@ -588,9 +589,11 @@ p, small, figcaption, blockquote { text-wrap: balance; }
 .event h3 { font-size: 1.1rem; font-weight: 700; color: var(--color-primary); margin-bottom: 4px; }
 .event p { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: .9rem; color: var(--color-muted-fg); }
 .past-events { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.past-event { border-radius: var(--radius-lg); overflow: hidden; background: #fff; border: 1px solid var(--color-border); transition: transform var(--dur) var(--ease), box-shadow var(--dur); }
+.past-event { position: relative; border-radius: var(--radius-lg); overflow: hidden; background: #fff; border: 1px solid var(--color-border); transition: transform var(--dur) var(--ease), box-shadow var(--dur); }
 .past-event:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
-.past-event img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+.past-event img { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+.past-event h3 a::after { content: ""; position: absolute; inset: 0; }
+.past-event:hover h3 a { color: var(--color-accent-text); }
 .past-event div { padding: 18px 20px 22px; display: grid; gap: 6px; }
 .past-event h3 { font-size: 1.05rem; color: var(--color-primary); line-height: 1.4; }
 
@@ -729,7 +732,6 @@ p, small, figcaption, blockquote { text-wrap: balance; }
   .vision { grid-template-columns: 1fr; }
   .posts--feature { grid-template-columns: 1fr 1fr; }
   .posts--feature .post--big { grid-column: 1 / -1; grid-row: auto; }
-  .posts--feature .post:not(.post--big) .post__img { aspect-ratio: 4 / 3; flex: none; min-height: 0; }
   .stats { grid-template-columns: repeat(6, 1fr); }
   .stats li { grid-column: span 2; }
   .stats li:nth-child(4) { grid-column: 2 / span 2; }
@@ -791,7 +793,6 @@ p, small, figcaption, blockquote { text-wrap: balance; }
   .steps { grid-template-columns: 1fr; }
   .eb5__facts li { padding: 20px; }
   .posts--feature { grid-template-columns: 1fr; }
-  .posts--feature .post:not(.post--big) .post__img { aspect-ratio: 16/9; }
   .event { grid-template-columns: 64px 1fr; gap: 16px; padding: 16px; }
   .event__date { height: 64px; }
   .event__date b { font-size: 1.5rem; }
