@@ -8,9 +8,9 @@
   const mqMobile = window.matchMedia("(max-width: 1024px)");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- Sticky header shadow + back-to-top ---------- */
+  /* ---------- Sticky header shadow + nút lên đầu trang của Astra (#ast-scroll-top) ---------- */
   const header = $("#header");
-  const toTop = $("#toTop");
+  const toTop = $("#ast-scroll-top");
   let ticking = false;
   function onScroll() {
     const y = window.scrollY;
@@ -22,7 +22,13 @@
     if (!ticking) { requestAnimationFrame(onScroll); ticking = true; }
   }, { passive: true });
   onScroll();
-  if (toTop) toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }));
+  if (toTop) {
+    const goTop = () => window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    toTop.setAttribute("role", "button");
+    toTop.setAttribute("aria-label", "Lên đầu trang");
+    toTop.addEventListener("click", goTop);
+    toTop.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goTop(); } });
+  }
 
   /* ---------- Mega menu / dropdowns ---------- */
   const navItems = $$(".nav__item.has-mega, .nav__item.has-drop");
@@ -221,6 +227,117 @@
     play();
   });
 
+  /* ---------- Khách hàng nói về Worldwide Path: chia trang 6 / 4 / 3 thẻ, chấm + vuốt ---------- */
+  (function () {
+    const slider = $(".wwprev-slider");
+    if (!slider) return;
+    const viewport = $(".wwprev-viewport", slider);
+    const track = $(".wwprev-track", slider);
+    const cards = $$(".wwprev-card", track);
+    const dotsBox = $(".wwprev-dots", slider);
+    let perPage = 0, current = 0, total = 0;
+    const getPerPage = () => (window.innerWidth <= 768 ? 3 : window.innerWidth <= 1024 ? 4 : 6);
+
+    function goTo(i, animate = true) {
+      if (i < 0 || i >= total) return;
+      current = i;
+      track.style.transition = animate && !reduceMotion ? "" : "none";
+      track.style.transform = `translateX(-${i * 100}%)`;
+      $$(".wwprev-dot", dotsBox).forEach((d, k) => {
+        d.classList.toggle("is-active", k === i);
+        d.setAttribute("aria-current", k === i ? "true" : "false");
+      });
+      $$(".wwprev-page", track).forEach((pg, k) => { pg.inert = k !== i; });
+    }
+    function build() {
+      perPage = getPerPage();
+      total = Math.ceil(cards.length / perPage);
+      track.innerHTML = "";
+      for (let i = 0; i < total; i++) {
+        const page = document.createElement("div");
+        page.className = "wwprev-page";
+        cards.slice(i * perPage, (i + 1) * perPage).forEach((c) => page.appendChild(c));
+        track.appendChild(page);
+      }
+      dotsBox.innerHTML = "";
+      dotsBox.hidden = total < 2;
+      for (let i = 0; i < total; i++) {
+        const d = document.createElement("button");
+        d.type = "button";
+        d.className = "wwprev-dot";
+        d.setAttribute("aria-label", `Trang ${i + 1}`);
+        d.addEventListener("click", () => goTo(i));
+        dotsBox.appendChild(d);
+      }
+      goTo(Math.min(current, total - 1), false);
+    }
+    let startX = 0;
+    viewport.addEventListener("touchstart", (e) => { startX = e.changedTouches[0].screenX; }, { passive: true });
+    viewport.addEventListener("touchend", (e) => {
+      const diff = startX - e.changedTouches[0].screenX;
+      if (Math.abs(diff) >= 50) goTo(current + (diff > 0 ? 1 : -1));
+    }, { passive: true });
+    let rt;
+    window.addEventListener("resize", () => {
+      clearTimeout(rt);
+      rt = setTimeout(() => { if (getPerPage() !== perPage) build(); }, 200);
+    });
+    build();
+  })();
+
+  /* ---------- Báo chí nói gì về chúng tôi: logo + trích dẫn, tự chuyển 10 giây ---------- */
+  (function () {
+    const card = $("#wwpQuoteCard");
+    if (!card) return;
+    const quotes = [
+      { text: "Worldwide Path là một trong những đơn vị tiên phong, xây dựng hệ sinh thái dịch vụ đa dạng, hoạt động theo phương châm “chuyên sâu, đồng hành và thấu hiểu”.", source: "Diễn Đàn Doanh Nghiệp", meta: "Chuyên mục Kinh doanh · 03/2025", url: "https://diendandoanhnghiep.vn/worldwide-path-mo-rong-co-hoi-vung-tam-tai-chinh-cho-tuong-lai-10151468.html" },
+      { text: "Sau một thập kỷ khẳng định vị thế trong lĩnh vực di trú và đầu tư định cư, Worldwide Path đã trở thành đối tác chiến lược của hàng ngàn doanh nhân Việt trên hành trình thực hiện mục tiêu định cư và phát triển quốc tế.", source: "Doanh Nhân & Pháp Luật", meta: "Chuyên mục Kinh tế · 03/2025", url: "https://doanhnhan.baophapluat.vn/worldwide-path-dinh-huong-moi-cho-doanh-nhan-viet-tren-hanh-trinh-dinh-cu-quoc-te-81482.html" },
+      { text: "Đầu tư định cư Mỹ diện EB5 là lựa chọn được đông đảo nhà đầu tư Việt đặt niềm tin, đặc biệt trong bối cảnh có nhiều thông tin tích cực về tỷ lệ chấp thuận, thời gian xử lý, số lượng tồn đọng... Ngoài cơ hội nhận thẻ xanh Mỹ vĩnh viễn, EB5 còn là kênh đầu tư an toàn với khả năng hoàn vốn sau 5 năm.", source: "Báo 24h.com.vn", meta: "doanh-nghiep · 02/2025", url: "https://www.24h.com.vn/doanh-nghiep/cap-nhat-nhung-thong-tin-moi-nhat-cua-chuong-trinh-dau-tu-dinh-cu-my-eb5-c849a1644036.html" },
+      { text: "Hệ sinh thái tư vấn di trú của Worldwide Path bao gồm cả khía cạnh tài chính, thuế quốc tế và kế hoạch định cư cho gia đình — một mô hình hiếm thấy ở thị trường Việt Nam.", source: "Tài Chính 24h", meta: " · 04/2025", url: "https://taichinh24h.com.vn/dau-tu-eb-5-thong-minh-lua-chon-cong-ty-tu-van-uy-tin-chia-khoa-thanh-cong/" },
+      { text: "Worldwide Path nổi bật bởi triết lý đồng hành dài hạn với nhà đầu tư, từ khâu thẩm định hồ sơ đến giai đoạn ổn định cuộc sống sau khi định cư tại Mỹ.", source: "Vietstock", meta: "Chuyên mục Đầu tư · 05/2025", url: "https://vietstock.vn/2025/05/tang-muc-dau-tu-eb-5-nha-dau-tu-viet-truoc-nguong-cua-moi-4511-1310699.htm" },
+      { text: "Đội ngũ chuyên gia của Worldwide Path mang đến góc nhìn chuyên sâu về chính sách di trú Mỹ, hỗ trợ nhà đầu tư Việt Nam ra quyết định một cách có dữ liệu.", source: "Afamily", meta: "Thông tấn xã VN · 03/2025", url: "https://afamily.vn/eb-5-nam-2025-kien-tao-chien-luoc-dinh-cu-ben-vung-va-dai-han-20250526103852806.chn" },
+    ];
+    const text = $("#wwpQuoteText"), source = $("#wwpQuoteSource"), meta = $("#wwpQuoteMeta"), link = $("#wwpQuoteLink");
+    const logos = $$(".wwp-press-logo");
+    const dotsBox = $("#wwpDots");
+    let current = 0, timer;
+    quotes.forEach((_, i) => {
+      const d = document.createElement("button");
+      d.type = "button";
+      d.className = "wwp-dot" + (i === 0 ? " active" : "");
+      d.setAttribute("aria-label", "Đi đến trích dẫn " + (i + 1));
+      d.addEventListener("click", () => { restart(); goTo(i); });
+      dotsBox.appendChild(d);
+    });
+    const dots = $$(".wwp-dot", dotsBox);
+    function goTo(i) {
+      i = (i + quotes.length) % quotes.length;
+      if (i === current) return;
+      current = i;
+      card.style.opacity = "0";
+      setTimeout(() => {
+        const q = quotes[current];
+        text.textContent = `"${q.text}"`;
+        source.textContent = q.source;
+        meta.textContent = q.meta;
+        link.href = q.url;
+        card.style.opacity = "1";
+      }, reduceMotion ? 0 : 200);
+      logos.forEach((l, k) => { l.classList.toggle("active", k === current); l.setAttribute("aria-pressed", String(k === current)); });
+      dots.forEach((d, k) => d.classList.toggle("active", k === current));
+    }
+    logos.forEach((l, i) => l.addEventListener("click", () => { restart(); goTo(i); }));
+    const start = () => { clearInterval(timer); if (!reduceMotion) timer = setInterval(() => goTo(current + 1), 10000); };
+    const stop = () => clearInterval(timer);
+    function restart() { start(); }
+    card.addEventListener("mouseenter", stop);
+    card.addEventListener("mouseleave", start);
+    card.addEventListener("focusin", stop);
+    card.addEventListener("focusout", start);
+    document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
+    start();
+  })();
+
   /* ---------- Hero background slider ---------- */
   const slides = $$(".hero__slide");
   const dots = $$(".hero__dots button");
@@ -319,11 +436,6 @@
     }, 900);
   });
   }
-
-  /* ---------- Language toggle (UI only) ---------- */
-  $$(".lang button").forEach((b) => b.addEventListener("click", () => {
-    $$(".lang button").forEach((x) => { x.classList.toggle("is-active", x === b); x.setAttribute("aria-pressed", String(x === b)); });
-  }));
 
   /* ---------- Footer year ---------- */
   const year = $("#year");

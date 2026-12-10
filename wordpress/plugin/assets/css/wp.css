@@ -8,6 +8,22 @@
 /* Site đã có thanh liên hệ nổi (giuseart-nav) → ẩn nút gọi/Zalo trùng */
 body:has(.giuseart-nav) .quick { display: none; }
 
+/* Thanh liên hệ nổi (giuseart-nav): ẩn khi mở menu ☰ trên điện thoại */
+body:has(.nav.is-open) .giuseart-nav { display: none; }
+
+/* Emoji WordPress (ảnh <img class="emoji">): CSS gốc của WP bị gỡ trên trang này → giữ cỡ bằng chữ */
+img.emoji, img.wp-smiley { display: inline !important; width: 1em !important; height: 1em !important; max-width: none; margin: 0 .07em !important; padding: 0 !important; border: none !important; box-shadow: none !important; background: none !important; vertical-align: -.1em !important; }
+
+/* Nút lên đầu trang của Astra (#ast-scroll-top): CSS gốc của Astra bị gỡ trên trang này → tự tạo kiểu */
+#ast-scroll-top { position: fixed; right: 20px; bottom: 20px; z-index: var(--z-top); width: 48px; height: 48px; display: grid !important; place-items: center; border-radius: var(--radius-sm); background: var(--color-primary); color: var(--color-accent); box-shadow: var(--shadow-lg); cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(10px); transition: all var(--dur) var(--ease); }
+#ast-scroll-top.is-visible { opacity: 1; visibility: visible; transform: none; }
+#ast-scroll-top:hover, #ast-scroll-top:focus-visible { background: var(--color-accent); color: var(--color-primary); }
+#ast-scroll-top .ast-icon { display: grid; place-items: center; line-height: 0; }
+#ast-scroll-top svg { width: 16px; height: auto; fill: currentColor; transform: rotate(180deg); }
+#ast-scroll-top .screen-reader-text { position: absolute !important; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+body:has(.giuseart-nav) #ast-scroll-top { right: 100px; }
+@media (max-width: 600px) { body:has(.giuseart-nav) #ast-scroll-top { right: 16px; bottom: 76px; } }
+
 /* WWP Insights: chuyên mục chưa có bài */
 .insights-empty { padding: 48px 24px; border: 1px dashed var(--color-border); border-radius: var(--radius-lg); text-align: center; color: var(--color-muted-fg); background: #fff; }
 

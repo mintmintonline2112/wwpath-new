@@ -1,0 +1,123 @@
+/*
+ * Thanh liên hệ nổi (.giuseart-nav) – chỉ nạp ở TRANG CHỦ MỚI.
+ * Bản gốc nằm trong style.css của Astra Child (các trang khác vẫn dùng bản đó).
+ * Trang chủ mới gỡ CSS của theme nên cần bản sao này. Sửa CSS thanh CTA ở Astra Child
+ * thì nhớ sửa cả file này.
+ */
+.phone-mobile { display: none; }
+
+.giuseart-nav {
+    position: fixed;
+    right: 13px;
+    bottom: 50px;
+    background: #fff;
+    border-radius: 5px;
+    width: 72px;
+    z-index: 150;
+    padding: 10px 0;
+    border: 1px solid #f2f2f2;
+}
+.giuseart-nav ul { list-style: none; padding: 0; margin: 0; }
+.giuseart-nav ul li { list-style: none; }
+
+.giuseart-nav ul > li a,
+.giuseart-nav ul > li .button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 4px;
+    border: none;
+    border-radius: 5px;
+    text-align: center;
+    font-size: 10px;
+    line-height: 14px;
+    color: #515151;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    background: transparent;
+    width: 100%;
+    box-sizing: border-box;
+}
+.giuseart-nav ul > li a i,
+.giuseart-nav ul > li .button i {
+    width: 33px;
+    height: 33px;
+    display: block;
+    margin: 0 auto 2px;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+.giuseart-nav ul > li a i.ticon-phone-t { background-image: url(https://wwpath.vn/wp-content/uploads/2026/05/phone-xxl.png); }
+.giuseart-nav ul > li a i.ticon-heart { background-image: url(https://wwpath.vn/wp-content/uploads/2026/05/icon-map.png); }
+.giuseart-nav ul > li a i.ticon-zalo-circle2 { background-image: url(https://wwpath.vn/wp-content/uploads/2026/05/icon-zalo.png.png); }
+.giuseart-nav ul > li a i.ticon-messenger { background-image: url(https://wwpath.vn/wp-content/uploads/2026/05/icon-messenger.png.png); }
+.giuseart-nav ul > li a i.ticon-chat-sms { background-image: url(https://wwpath.vn/wp-content/uploads/2026/05/wpfast-icon-sms.jpg); }
+.giuseart-nav ul > li .button i.icon-phone-w { background-image: url(https://wwpath.vn/wp-content/uploads/2026/05/icon-phone-mobile.png); }
+
+@media only screen and (max-width: 600px) {
+    .giuseart-nav ul > li.hotline-desktop,
+    .giuseart-nav ul > li.to-top-pc { display: none; }
+    .phone-mobile { display: flex; }
+
+    .giuseart-nav {
+        background: #fff;
+        width: 100%;
+        height: 60px;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: auto;
+        padding: 0;
+        margin: 0;
+        border-radius: 0;
+        border: none;
+        border-top: 1px solid #eee;
+        box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease-in-out;
+        z-index: 99999;
+    }
+    .giuseart-nav.hide-nav { transform: translateY(100%); }
+    .giuseart-nav ul { display: flex; flex-direction: row; align-items: stretch; width: 100%; height: 100%; }
+    .giuseart-nav ul li { flex: 1; height: 100%; display: flex; }
+
+    .giuseart-nav ul > li a,
+    .giuseart-nav ul > li .button {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 6px 2px;
+        width: 100%;
+        height: 100%;
+        font-size: 10px;
+        line-height: 1.3;
+        color: #515151;
+        font-weight: 700;
+        text-decoration: none;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        box-sizing: border-box;
+    }
+    .giuseart-nav ul > li a i,
+    .giuseart-nav ul > li .button i.icon-phone-w {
+        width: 26px;
+        height: 26px;
+        display: block;
+        margin: 0 0 3px;
+        background-size: contain;
+        background-repeat: no-repeat;
+    }
+    .giuseart-nav ul > li.phone-mobile .button { background: #6cb917; color: #fff; }
+    .giuseart-nav ul > li.phone-mobile .button i.icon-phone-w { filter: brightness(0) invert(1); }
+    .giuseart-nav ul > li .phone_animation { display: contents; }
+    .giuseart-nav ul > li .btn_phone_txt { position: static; top: auto; font-size: 10px; font-weight: bold; line-height: 1.3; color: #fff; }
+}
+
+@keyframes ripple {
+    0% { transform: scale(1); }
+    75% { transform: scale(1.75); opacity: 1; }
+    100% { transform: scale(2); opacity: 0; }
+}

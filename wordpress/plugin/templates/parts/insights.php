@@ -91,7 +91,6 @@ $wwp_empty = function () {
               </a>
               <ul class="wshow__list">
                 <li><a href="https://www.youtube.com/@worldwidepath" target="_blank" rel="noopener"><svg class="ic"><use href="#i-yt"/></svg><span><b>Kênh YouTube Worldwide Path</b><small>Video</small></span></a></li>
-                <li><a href="https://www.tiktok.com/@worldwide_path" target="_blank" rel="noopener"><svg class="ic"><use href="#i-tiktok"/></svg><span><b>Worldwide Path trên TikTok</b><small>Video ngắn</small></span></a></li>
                 <li><a href="https://www.facebook.com/tuvandautudinhcuwwp" target="_blank" rel="noopener"><svg class="ic"><use href="#i-mic"/></svg><span><b>Livestream &amp; Podcast</b><small>Facebook</small></span></a></li>
               </ul>
             </div>

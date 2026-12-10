@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WWP – Trang chủ mới
  * Description: Giao diện trang chủ mới của Worldwide Path dưới dạng mẫu trang (page template), kèm tuỳ chọn dùng header + footer mới cho toàn site. Bài viết WWP Insights lấy từ chuyên mục có sẵn, form đặt lịch dùng Contact Form 7.
- * Version:     1.1.0
+ * Version:     1.1.2
  * Author:      Worldwide Path
  * Text Domain: wwp-home
  * Requires PHP: 7.4
@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'WWP_HOME_VERSION', '1.1.0' );
+define( 'WWP_HOME_VERSION', '1.1.2' );
 define( 'WWP_HOME_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WWP_HOME_URL', plugin_dir_url( __FILE__ ) );
 define( 'WWP_HOME_TEMPLATE', 'wwp-home-template' );
@@ -53,6 +53,8 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'wwp-home-fonts', 'https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,400&display=swap', array(), null );
 	wp_enqueue_style( 'wwp-home', wwp_home_asset( 'css/style.css' ), array(), WWP_HOME_VERSION );
 	wp_enqueue_style( 'wwp-home-wp', wwp_home_asset( 'css/wp.css' ), array( 'wwp-home' ), WWP_HOME_VERSION );
+	// Thanh liên hệ nổi (.giuseart-nav, in bởi Elementor Custom Code): CSS gốc ở Astra Child bị gỡ trên trang này.
+	wp_enqueue_style( 'wwp-home-cta', wwp_home_asset( 'css/cta.css' ), array(), WWP_HOME_VERSION );
 	wp_enqueue_script( 'wwp-home', wwp_home_asset( 'js/main.js' ), array(), WWP_HOME_VERSION, true );
 }, 20 );
 
@@ -62,7 +64,7 @@ add_action( 'wp_enqueue_scripts', function () {
 	}
 	// Chỉ giữ lại các style này; mọi style khác (theme, page builder, block…) bị gỡ ở trang chủ mới.
 	$keep = apply_filters( 'wwp_home_keep_styles', array(
-		'wwp-home-fonts', 'wwp-home', 'wwp-home-wp',
+		'wwp-home-fonts', 'wwp-home', 'wwp-home-wp', 'wwp-home-cta', 'wp-emoji-styles',
 		'contact-form-7', 'admin-bar', 'dashicons',
 	) );
 	$styles = wp_styles();

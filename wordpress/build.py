@@ -111,7 +111,7 @@ def build_template(html):
         fail("không tách được header")
     header = m.group(0)
     html = html.replace(header, "<?php $wwp_full_page = true; include __DIR__ . '/parts/header.php'; ?>\n", 1)
-    m = re.search(r'  <!-- ============ FOOTER ============ -->\n  <footer class="footer">.*?<button class="to-top"[^\n]*\n', html, re.S)
+    m = re.search(r'  <!-- ============ FOOTER ============ -->\n  <footer class="footer">.*?<div class="quick".*?\n  </div>\n', html, re.S)
     if not m:
         fail("không tách được footer")
     footer = m.group(0)
@@ -129,7 +129,6 @@ def build_template(html):
     for old, new in [
         ('<footer class="footer">', '<footer class="footer wwp-h">'),
         ('<div class="quick"', '<div class="quick wwp-h"'),
-        ('<button class="to-top"', '<button class="to-top wwp-h"'),
     ]:
         if footer.count(old) != 1:
             fail(f"footer: không thấy {old}")
@@ -230,10 +229,9 @@ def build_header_css(css, parts_html):
         f".admin-bar .header{SCOPE} {{ top: 32px; }}\n"
         f"@media (max-width: 782px) {{ .admin-bar .header{SCOPE} {{ top: 46px; }} }}\n"
         f"@media (max-width: 600px) {{ .admin-bar .header{SCOPE} {{ top: 0; }} }}\n"
-        "/* Ẩn nút lên đầu trang của Astra (đã có nút riêng) */\n"
-        "body.wwp-site-header #ast-scroll-top { display: none !important; }\n"
         "/* Site đã có thanh liên hệ nổi (giuseart-nav) → ẩn nút gọi/Zalo trùng của header mới */\n"
         f"body:has(.giuseart-nav) .quick{SCOPE} {{ display: none; }}\n"
+        "body:has(.nav.is-open) .giuseart-nav { display: none; }\n"
     )
     out = prelude + body + extra
     # Astra đặt html { font-size: 91.2% } → đổi rem sang px để header giữ đúng kích thước
@@ -244,7 +242,7 @@ def build_header_css(css, parts_html):
 def build_header_js(js):
     """main.js rút gọn cho các trang khác: chỉ phần header/menu, ngôn ngữ, năm ở footer."""
     a = js.find("  /* ---------- Tabs")
-    b = js.find("  /* ---------- Language toggle")
+    b = js.find("  /* ---------- Footer year")
     c = js.find("  // YouTube")
     if min(a, b, c) < 0:
         fail("không tách được header.js từ main.js (thiếu mốc comment)")
