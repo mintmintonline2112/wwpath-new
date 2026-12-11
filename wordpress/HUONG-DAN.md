@@ -84,15 +84,15 @@ Khi trang chủ mới đã ổn: **Settings → WWP Trang chủ → Header + foo
 
 Kiểm tra sau khi bật: 1 bài viết, 1 trang chuyên mục, 1 trang chương trình (vd. EB-5), 1 trang Elementor, cả trên điện thoại (menu ☰).
 
-## 8. Trang Giới thiệu mới (/gioi-thieu)
+## 8. Trang Giới thiệu mới (/ve-chung-toi)
 
 1. Cài bản plugin mới (1.3.0 trở lên) như bước 2.
 2. **Pages → Giới thiệu → Quick Edit (Sửa nhanh)** → ô **Template** chọn **Giới thiệu WWP** → **Update**.
-   Đường dẫn `/gioi-thieu/`, tiêu đề và mô tả SEO của Rank Math giữ nguyên; nội dung Elementor cũ vẫn còn trong trang (không hiển thị) nên muốn quay lại chỉ cần đổi Template về như cũ.
+   Đường dẫn `/ve-chung-toi/`, tiêu đề và mô tả SEO của Rank Math giữ nguyên; nội dung Elementor cũ vẫn còn trong trang (không hiển thị) nên muốn quay lại chỉ cần đổi Template về như cũ.
 3. Tạo 2 trang câu chuyện nhà sáng lập: **Pages → Add New**
    - Tiêu đề `Jaclyn Do`, slug `jaclyn-do`, ô **Parent (Trang cha)** chọn **Giới thiệu**, Template **Câu chuyện Jaclyn Do** → Publish.
    - Tiêu đề `Sean Truong`, slug `sean-truong`, Parent **Giới thiệu**, Template **Câu chuyện Sean Truong** → Publish.
-   Đường dẫn sẽ là `/gioi-thieu/jaclyn-do/` và `/gioi-thieu/sean-truong/` (nút "Đọc câu chuyện" trên trang Giới thiệu đã trỏ sẵn về đây). Nội dung trang để trống, không cần Elementor.
+   Đường dẫn sẽ là `/ve-chung-toi/jaclyn-do/` và `/ve-chung-toi/sean-truong/` (nút "Đọc câu chuyện" trên trang Giới thiệu đã trỏ sẵn về đây). Nội dung trang để trống, không cần Elementor.
 4. **LiteSpeed Cache → Purge All**.
 
 Trang dùng chung header, footer, form đặt lịch (Contact Form 7) và CSS/JS với trang chủ mới.
