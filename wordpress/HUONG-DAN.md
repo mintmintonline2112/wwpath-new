@@ -90,9 +90,9 @@ Kiểm tra sau khi bật: 1 bài viết, 1 trang chuyên mục, 1 trang chương
 2. **Pages → Giới thiệu → Quick Edit (Sửa nhanh)** → ô **Template** chọn **Giới thiệu WWP** → **Update**.
    Đường dẫn `/ve-worldwide-path/`, tiêu đề và mô tả SEO của Rank Math giữ nguyên; nội dung Elementor cũ vẫn còn trong trang (không hiển thị) nên muốn quay lại chỉ cần đổi Template về như cũ.
 3. Tạo 2 trang câu chuyện nhà sáng lập: **Pages → Add New**
-   - Tiêu đề `Jaclyn Do`, slug `jaclyn-do`, ô **Parent (Trang cha)** chọn **Giới thiệu**, Template **Câu chuyện Jaclyn Do** → Publish.
-   - Tiêu đề `Sean Truong`, slug `sean-truong`, Parent **Giới thiệu**, Template **Câu chuyện Sean Truong** → Publish.
-   Đường dẫn sẽ là `/ve-worldwide-path/jaclyn-do/` và `/ve-worldwide-path/sean-truong/` (nút "Đọc câu chuyện" trên trang Giới thiệu đã trỏ sẵn về đây). Nội dung trang để trống, không cần Elementor.
+   - Tiêu đề `Jaclyn Do`, slug `jaclyn-do`, **không chọn Parent** (để trống), Template **Câu chuyện Jaclyn Do** → Publish.
+   - Tiêu đề `Sean Truong`, slug `sean-truong`, không chọn Parent, Template **Câu chuyện Sean Truong** → Publish.
+   Đường dẫn sẽ là `/jaclyn-do/` và `/sean-truong/` (nút "Đọc câu chuyện" trên trang Giới thiệu đã trỏ sẵn về đây). Nội dung trang để trống, không cần Elementor.
 4. **LiteSpeed Cache → Purge All**.
 
 Trang dùng chung header, footer, form đặt lịch (Contact Form 7) và CSS/JS với trang chủ mới.
