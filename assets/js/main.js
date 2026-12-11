@@ -546,6 +546,63 @@
     render();
   });
 
+  /* ---------- Chống dòng cụt: dính 2 chữ cuối của mỗi đoạn lại với nhau ----------
+     Dòng cuối luôn có ít nhất vài chữ, không còn 1–2 chữ đứng trơ trọi; khối chữ vẫn chạy kín dòng.
+     Quy tắc xuống hàng: design-system/worldwide-path/MASTER.md */
+  function glueTail(root) {
+    $$("p, li, dd, figcaption, blockquote, .awslide__title", root || document).forEach((el) => {
+      if (el.dataset.glued || el.closest("nav, .header, button") || el.textContent.trim().length < 28) return;
+      const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      let last = null;
+      while (tw.nextNode()) if (tw.currentNode.nodeValue.trim()) last = tw.currentNode;
+      if (!last) return;
+      const m = last.nodeValue.match(/^([\s\S]*?)(\s*)$/);
+      const words = m[1].split(" ");
+      let tail = words.pop(), n = 0;
+      while (words.length > 1 && n < 1 && (words[words.length - 1] + " " + tail).length <= 14) { tail = words.pop() + " " + tail; n++; }
+      if (!n) return;
+      last.nodeValue = words.join(" ") + " " + tail + m[2];
+      el.dataset.glued = "1";
+    });
+  }
+  /* ---------- Không tách đôi từ ghép tiếng Việt ----------
+     Tiếng Việt viết cách từng âm tiết nên trình duyệt có thể ngắt "hệ sinh / thái", "ban / lãnh đạo".
+     Các từ ghép trong danh sách được nối bằng khoảng trắng không ngắt. Thêm từ mới vào VI_WORDS khi cần. */
+  const VI_WORDS = ("Aristo Developers|ban lãnh đạo|hệ sinh thái|thiết kế|đóng gói|mạng lưới|thống nhất|liền mạch|cân nhắc|trụ cột|bắt đầu|tiếp theo|giống nhau|đứng sau|đúng người|trách nhiệm|cuối cùng|nhà ở|tín dụng|kinh tế|bất động sản|nhà đầu tư|chủ đầu tư|hậu định cư|đa quốc gia|trung tâm vùng|Hồ Chí Minh|Thổ Nhĩ Kỳ|" +
+    "Worldwide Path|Visa Bulletin|Regional Center|EB5 Capital|Sean Truong|Jaclyn Do|thẻ xanh|tạo việc làm|" +
+    "đầu tư|hồ sơ|định cư|tư vấn|đối tác|dự án|doanh nghiệp|doanh nhân|gia đình|di trú|rủi ro|đồng hành|thị trường|luật sư|quốc tế|" +
+    "lộ trình|chương trình|đánh giá|chúng tôi|kinh doanh|chiến lược|chuyên gia|chuyên môn|chuyên sâu|chuyên viên|chuyên nghiệp|thẩm định|" +
+    "tài chính|tài sản|tài liệu|toàn cầu|toàn diện|độc lập|quản lý|quản trị|châu Âu|chứng nhận|chứng minh|đội ngũ|pháp lý|xây dựng|" +
+    "hành trình|thương mại|thương hiệu|quyết định|chuẩn bị|thế hệ|giá trị|góc nhìn|Hoa Kỳ|dịch vụ|đơn vị|tầm nhìn|sứ mệnh|an cư|" +
+    "quốc gia|quốc tịch|Việt Nam|làm việc|việc làm|kế hoạch|câu chuyện|phát triển|mở rộng|cấu trúc|ghi nhận|điều kiện|phân tích|" +
+    "chính sách|thành lập|vận hành|sự kiện|công ty|theo dõi|giới thiệu|dựa trên|hoạch định|kết nối|hỗ trợ|hội nghị|hội thảo|mục tiêu|" +
+    "nền tảng|khả năng|năng lực|khách hàng|cuộc sống|bảo hiểm|tổ chức|văn phòng|kinh nghiệm|dữ liệu|đầu tiên|chi tiết|trực tiếp|" +
+    "Đà Nẵng|Sài Gòn|Hy Lạp|nguồn tiền|thủ tục|ủy quyền|hoạt động|cốt lõi|báo chí|thành công|minh bạch|thời gian|tương lai|phù hợp|" +
+    "lĩnh vực|đăng ký|trường học|lựa chọn|quy trình|danh mục|cơ hội|kiểm soát|bền vững|chi phí|điều hành|tiêu chuẩn|rà soát|cố vấn|" +
+    "tư duy|kế toán|phối hợp|ổn định|thành viên|kiến tạo|giải thưởng|giải pháp|hệ thống|thực tế|ưu tiên|so sánh|lao động|chuẩn mực|" +
+    "an toàn|chặt chẽ|cam kết|bảo mật|nhân sự|thời hạn|sản phẩm|tiến độ|uy tín|hiệp hội|xét duyệt|nhiệt tình|chất lượng|thông tin|" +
+    "ngân hàng|giai đoạn|dài hạn|chính thức|nước ngoài|tiếp cận|truyền thông|dấu ấn|y tế|vĩnh viễn|phỏng vấn|kết quả|sở hữu|yêu cầu|" +
+    "hợp tác|tài trợ|đại diện|xử lý|định hướng|nguyên tắc|sinh sống|lãnh đạo|tin cậy|xuyên suốt|bài bản|trọn vẹn|cư trú|đại lý|" +
+    "cẩm nang|giám đốc|đặt lịch|tiêu chí|vấn đề|thông qua|nhận diện|triển khai|cập nhật|trao đổi|riêng tư|bàn giao|thủ tục|tình trạng")
+    .split("|").sort((a, b) => b.length - a.length);
+  const VI_RE = new RegExp("(?<![\\p{L}\\p{N}])(" + VI_WORDS.map((w) => w.replace(/ /g, "\\s+")).join("|") + ")(?![\\p{L}\\p{N}])", "giu");
+  function glueWords(root) {
+    const tw = document.createTreeWalker(root || document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: (n) => (n.parentElement.closest("script, style, svg, textarea, input, select, option, .header") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+    });
+    const nodes = [];
+    while (tw.nextNode()) if (/\s/.test(tw.currentNode.nodeValue.trim())) nodes.push(tw.currentNode);
+    nodes.forEach((n) => {
+      const v = n.nodeValue.replace(VI_RE, (w) => w.replace(/\s+/g, " "));
+      if (v !== n.nodeValue) n.nodeValue = v;
+    });
+  }
+  glueWords();
+  glueTail();
+  // trích dẫn báo chí đổi nội dung bằng JS
+  const qText = $("#wwpQuoteText");
+  if (qText) new MutationObserver(() => { delete qText.dataset.glued; glueWords(qText); glueTail(qText.parentNode); }).observe(qText, { childList: true });
+
   /* ---------- Footer year ---------- */
   const year = $("#year");
   if (year) year.textContent = new Date().getFullYear();

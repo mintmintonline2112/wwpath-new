@@ -43,6 +43,21 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,400&display=swap');
 ```
 
+### Quy tắc xuống hàng (bắt buộc)
+
+Mục tiêu: chữ chạy kín dòng, đọc liền mạch; không có dòng cụt ngủn, không có một chữ đứng trơ trọi ở dòng cuối.
+
+1. **Đoạn văn, mô tả, nội dung thẻ, danh sách:** xuống hàng bình thường (`text-wrap: wrap`) để chữ lấp đầy dòng. **Không dùng `balance` hay `pretty` cho đoạn canh trái**: cả hai đều kéo chữ xuống sớm, làm dòng trên bị hụt và khối chữ trông bó hẹp.
+2. **Dính chữ cuối:** `main.js` (hàm `glueTail`) tự nối 2 chữ cuối của mỗi đoạn bằng khoảng trắng không ngắt, nên dòng cuối luôn có vài chữ. Không tự thêm `&nbsp;` tay trong HTML.
+3. **Tiêu đề (h1–h4) và đoạn canh giữa (từ tablet trở lên; trên điện thoại đoạn canh giữa cũng xuống hàng bình thường)** (mô tả dưới tiêu đề canh giữa, ghi chú cuối section, trích dẫn lớn): `text-wrap: balance` để các dòng dài gần bằng nhau. Đoạn canh trái tuyệt đối không dùng `balance`.
+4. **Độ dài dòng:** đoạn mô tả dưới tiêu đề và lead rộng tối thiểu ~60 ký tự (khoảng 600–680px trên desktop), nội dung dài 65–80 ký tự. Không ép `max-width` hẹp (dưới 520px) cho đoạn văn nhiều chữ.
+5. **Cụm từ không được tách:** tên riêng, số + đơn vị, cụm cố định (Worldwide Path, EB-5, 800.000 USD, I-526E…) bọc `<span class="nowrap">` khi bị tách ra hai dòng.
+6. **Không dùng `<br>` trong đoạn văn** để ngắt dòng thủ công (sẽ thành dòng cụt ở màn hình khác). `<br>` chỉ dùng cho tiêu đề 2 vế có chủ đích (VD: "Quy trình 5 bước / chặt chẽ và minh bạch").
+7. **Nhãn ngắn (tag, nút, chip):** nếu vừa một dòng thì giữ một dòng; thẻ quá hẹp thì đổi bố cục (danh sách, xếp dọc) chứ không để chữ trong chip bị gãy làm đôi.
+8. **Kiểm tra trước khi giao:** xem ở 1440, 1024, 390px; dòng cuối của đoạn văn không được ngắn hơn ~1/4 chiều rộng khối, khối chữ nhiều dòng không được chiếm dưới ~60% chiều rộng khung chứa.
+9. **Không tách từ ghép tiếng Việt:** tiếng Việt cách nhau theo âm tiết nên trình duyệt có thể ngắt giữa từ ("hệ sinh / thái", "ban / lãnh đạo"). `glueWords()` trong main.js nối các từ ghép trong từ điển `VI_WORDS` bằng khoảng trắng không ngắt (NBSP). Khi viết nội dung mới có cụm từ quan trọng, thêm cụm đó vào `VI_WORDS`.
+10. **Mô tả căn giữa 2 dòng:** người viết tự đặt `<br class="br-lg">` tại ranh giới cụm ý (sau dấu phẩy, sau cụm danh từ trọn vẹn), ví dụ "…như một hệ sinh thái<br class="br-lg"> tư vấn di trú…". `.br-lg` tự ẩn ở ≤680px, khi đó chữ xuống hàng bình thường.
+
 ### Spacing Variables
 
 | Token | Value | Usage |
