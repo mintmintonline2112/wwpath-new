@@ -11,10 +11,9 @@ $wwp_tabs = wwp_home_tabs();
 /** Một thẻ bài viết. $big = thẻ lớn có tóm tắt. */
 $wwp_card = function ( $post, $tab, $big = false, $first = false ) {
 	$attr = $first ? array( 'fetchpriority' => 'high', 'loading' => 'eager' ) : array( 'loading' => 'lazy' );
-	$cat  = wwp_home_post_cat( $post, $tab );
 	?>
 	<article class="post<?php echo $big ? ' post--big' : ''; ?>">
-		<div class="post__img"><?php echo wwp_home_post_img( $post, $attr ); // phpcs:ignore ?><?php if ( $cat ) : ?><span class="post__cat"><?php echo esc_html( $cat ); ?></span><?php endif; ?></div>
+		<div class="post__img"><?php echo wwp_home_post_img( $post, $attr ); // phpcs:ignore ?></div>
 		<div class="post__body">
 			<p class="post__date"><?php if ( $big ) : ?><svg class="ic ic--sm"><use href="#i-clock"/></svg><?php endif; ?><?php echo esc_html( get_the_date( 'd/m/Y', $post ) ); ?></p>
 			<h3><a href="<?php echo esc_url( get_permalink( $post ) ); ?>"><?php echo esc_html( get_the_title( $post ) ); ?></a></h3>

@@ -4,6 +4,8 @@
 .admin-bar .header { top: 32px; }
 @media (max-width: 782px) { .admin-bar .header { top: 46px; } }
 @media (max-width: 600px) { .admin-bar .header { top: 0; } }
+@media (min-width: 783px) and (max-width: 1024px) { .admin-bar .nav { top: 32px; } .admin-bar .burger[aria-expanded="true"] { top: 42px; } }
+@media (min-width: 601px) and (max-width: 782px) { .admin-bar .nav { top: 46px; } .admin-bar .burger[aria-expanded="true"] { top: 56px; } }
 
 /* Site đã có thanh liên hệ nổi (giuseart-nav) → ẩn nút gọi/Zalo trùng */
 body:has(.giuseart-nav) .quick { display: none; }

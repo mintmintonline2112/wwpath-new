@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WWP – Trang chủ mới
  * Description: Giao diện trang chủ mới của Worldwide Path dưới dạng mẫu trang (page template), kèm tuỳ chọn dùng header + footer mới cho toàn site. Bài viết WWP Insights lấy từ chuyên mục có sẵn, form đặt lịch dùng Contact Form 7.
- * Version:     1.2.0
+ * Version:     1.2.1
  * Author:      Worldwide Path
  * Text Domain: wwp-home
  * Requires PHP: 7.4
@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'WWP_HOME_VERSION', '1.2.0' );
+define( 'WWP_HOME_VERSION', '1.2.1' );
 define( 'WWP_HOME_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WWP_HOME_URL', plugin_dir_url( __FILE__ ) );
 define( 'WWP_HOME_TEMPLATE', 'wwp-home-template' );
@@ -74,7 +74,7 @@ add_action( 'wp_enqueue_scripts', function () {
 		}
 	}
 	// JS giao diện của Astra không cần ở trang này.
-	foreach ( array( 'astra-theme-js', 'astra-flexibility', 'astra-mobile-cart' ) as $handle ) {
+	foreach ( array( 'astra-theme-js', 'astra-flexibility', 'astra-mobile-cart', 'astra-addon-js', 'astra-dom-purify' ) as $handle ) {
 		wp_dequeue_script( $handle );
 	}
 }, 9999 );

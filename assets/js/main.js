@@ -99,8 +99,6 @@
     burger.setAttribute("aria-expanded", "true");
     burger.setAttribute("aria-label", "Đóng menu");
     burgerIcon.setAttribute("href", "#i-close");
-    burger.style.position = "relative";
-    burger.style.zIndex = "120";
     document.body.style.overflow = "hidden";
   }
   function closeDrawer() {
