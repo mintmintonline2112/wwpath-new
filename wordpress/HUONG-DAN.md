@@ -110,3 +110,12 @@ File `gioi-thieu.html` ở thư mục gốc là bản xem thử được tạo t
 - WWP Insights tự cập nhật khi đăng bài mới vào các chuyên mục đã chọn; ảnh lấy từ **Featured image** của bài.
 - Tab "Video & Podcast" là nội dung cố định (link YouTube, TikTok, Facebook).
 - Nếu sau khi bật LiteSpeed "CSS/JS Combine" mà giao diện lệch, thêm `wwp-home` vào danh sách loại trừ của LiteSpeed (Page Optimization → Tuning) – áp dụng cho cả `header.css` / `header.js` của header toàn site.
+
+## 9. Trang Định cư Mỹ (/dinh-cu-my/)
+
+1. Cài plugin bản 1.4.0 trở lên.
+2. Pages → Add New: tiêu đề `Định cư Mỹ`, slug `dinh-cu-my`, Template **Định cư Mỹ (6 chương trình)** → Publish. Nội dung để trống, không cần Elementor.
+3. LiteSpeed Cache → Purge All.
+
+Menu "Hệ sinh thái → Định cư Mỹ", thẻ "Định cư Mỹ" ở trang chủ và chân trang đã trỏ sẵn về `/dinh-cu-my/`. Mỗi chương trình có nút "Xem chi tiết" dẫn về trang chương trình cũ (không thay đổi).
+Sửa nội dung: `pages/dinh-cu-my.html`.
