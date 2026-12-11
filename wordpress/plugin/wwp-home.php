@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: WWP – Trang chủ mới
- * Description: Giao diện trang chủ mới của Worldwide Path dưới dạng mẫu trang (page template), kèm tuỳ chọn dùng header + footer mới cho toàn site. Bài viết WWP Insights lấy từ chuyên mục có sẵn, form đặt lịch dùng Contact Form 7.
- * Version:     1.2.1
+ * Description: Giao diện trang chủ mới và trang Giới thiệu của Worldwide Path dưới dạng mẫu trang (page template), kèm tuỳ chọn dùng header + footer mới cho toàn site. Bài viết WWP Insights lấy từ chuyên mục có sẵn, form đặt lịch dùng Contact Form 7.
+ * Version:     1.3.0
  * Author:      Worldwide Path
  * Text Domain: wwp-home
  * Requires PHP: 7.4
@@ -10,30 +10,49 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'WWP_HOME_VERSION', '1.2.1' );
+define( 'WWP_HOME_VERSION', '1.3.0' );
 define( 'WWP_HOME_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WWP_HOME_URL', plugin_dir_url( __FILE__ ) );
 define( 'WWP_HOME_TEMPLATE', 'wwp-home-template' );
 define( 'WWP_HOME_OPTION', 'wwp_home_settings' );
 
 /* -------------------------------------------------------------------------
- * 1. Đăng ký mẫu trang "Trang chủ WWP mới" (hiện trong ô Template khi sửa Page)
+ * 1. Đăng ký các mẫu trang (hiện trong ô Template khi sửa Page). Mọi mẫu dùng
+ *    chung header/footer (templates/parts/) và style.css + main.js.
  * ---------------------------------------------------------------------- */
+function wwp_home_templates() {
+	return array(
+		WWP_HOME_TEMPLATE    => array( 'label' => 'Trang chủ WWP mới', 'file' => 'home.php' ),
+		'wwp-about-template' => array( 'label' => 'Giới thiệu WWP',    'file' => 'gioi-thieu.php' ),
+		'wwp-story-jaclyn'   => array( 'label' => 'Câu chuyện Jaclyn Do',  'file' => 'jaclyn-do.php' ),
+		'wwp-story-sean'     => array( 'label' => 'Câu chuyện Sean Truong', 'file' => 'sean-truong.php' ),
+	);
+}
+
 add_filter( 'theme_page_templates', function ( $templates ) {
-	$templates[ WWP_HOME_TEMPLATE ] = 'Trang chủ WWP mới';
+	foreach ( wwp_home_templates() as $slug => $tpl ) {
+		$templates[ $slug ] = $tpl['label'];
+	}
 	return $templates;
 } );
 
-/** Trang hiện tại có dùng mẫu trang chủ mới không? */
-function wwp_home_is_active() {
+/** Mẫu trang WWP của trang hiện tại (slug), hoặc '' nếu không dùng mẫu nào của plugin. */
+function wwp_home_current_template() {
 	if ( ! is_singular( 'page' ) ) {
-		return false;
+		return '';
 	}
-	return get_page_template_slug( get_queried_object_id() ) === WWP_HOME_TEMPLATE;
+	$slug = get_page_template_slug( get_queried_object_id() );
+	return isset( wwp_home_templates()[ $slug ] ) ? $slug : '';
+}
+
+/** Trang hiện tại có dùng một mẫu trang của plugin (trang chủ mới, giới thiệu…) không? */
+function wwp_home_is_active() {
+	return '' !== wwp_home_current_template();
 }
 
 add_filter( 'template_include', function ( $template ) {
-	return wwp_home_is_active() ? WWP_HOME_DIR . 'templates/home.php' : $template;
+	$slug = wwp_home_current_template();
+	return $slug ? WWP_HOME_DIR . 'templates/' . wwp_home_templates()[ $slug ]['file'] : $template;
 }, 99 );
 
 /** Đường dẫn tới file trong thư mục assets của plugin. */

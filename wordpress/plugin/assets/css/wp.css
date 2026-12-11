@@ -24,7 +24,8 @@ img.emoji, img.wp-smiley { display: inline !important; width: 1em !important; he
 #ast-scroll-top svg { width: 16px; height: auto; fill: currentColor; transform: rotate(180deg); }
 #ast-scroll-top .screen-reader-text { position: absolute !important; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 body:has(.giuseart-nav) #ast-scroll-top { right: 100px; }
-@media (max-width: 600px) { body:has(.giuseart-nav) #ast-scroll-top { right: 16px; bottom: 76px; } }
+/* Điện thoại: tắt thanh liên hệ nổi (giuseart-nav) trên trang này */
+@media (max-width: 600px) { .giuseart-nav { display: none !important; } body:has(.giuseart-nav) #ast-scroll-top { right: 16px; bottom: 16px; } }
 
 /* WWP Insights: chuyên mục chưa có bài */
 .insights-empty { padding: 48px 24px; border: 1px dashed var(--color-border); border-radius: var(--radius-lg); text-align: center; color: var(--color-muted-fg); background: #fff; }

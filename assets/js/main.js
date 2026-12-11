@@ -435,6 +435,117 @@
   });
   }
 
+  /* ---------- Trang Giới thiệu: hồ sơ thành viên / đối tác (dialog trượt từ phải) ---------- */
+  (function () {
+    const dlg = $("#teamSheet");
+    if (!dlg || typeof dlg.showModal !== "function") return;
+    const f = (k) => $(`[data-f="${k}"]`, dlg);
+    let opener = null;
+    $$(".tcard[data-skills]").forEach((card) => card.addEventListener("click", () => {
+      const panel = card.closest('[role="tabpanel"]');
+      const partner = panel.dataset.partner;
+      opener = card;
+      f("crumb").textContent = `${panel.dataset.group} · Hồ sơ ${panel.hasAttribute("data-org") ? "đối tác" : "chuyên gia"}`;
+      const photo = $(".tcard__photo", card);
+      f("photo").className = "tsheet__photo " + photo.className;
+      f("photo").innerHTML = photo.innerHTML;
+      f("badge").textContent = partner || "Worldwide Path";
+      f("name").textContent = $(".tcard__name", card).textContent;
+      f("role").textContent = $(".tcard__role", card).textContent;
+      f("skills").innerHTML = "";
+      card.dataset.skills.split("|").forEach((s) => {
+        const li = document.createElement("li");
+        li.textContent = s;
+        f("skills").appendChild(li);
+      });
+      f("legal").hidden = !panel.hasAttribute("data-legal");
+      f("disclose").textContent = panel.dataset.disclose || "";
+      f("disclose").hidden = !panel.dataset.disclose;
+      f("cta-text").textContent = panel.hasAttribute("data-legal")
+        ? "Trao đổi riêng với đội ngũ WWP và luật sư đối tác."
+        : "Trao đổi riêng với chuyên gia phù hợp với hồ sơ của bạn.";
+      dlg.showModal();
+      $(".tsheet__panel", dlg).scrollTop = 0;
+    }));
+    dlg.addEventListener("click", (e) => {
+      const closer = e.target.closest("[data-close]");
+      if (e.target === dlg || closer) {
+        if (closer && closer.hasAttribute("data-cta")) opener = null; // đi tới form, không quay lại thẻ
+        dlg.close();
+      }
+    });
+    dlg.addEventListener("close", () => { if (opener) opener.focus({ preventScroll: true }); });
+  })();
+
+  /* ---------- Câu chuyện nhà sáng lập: đánh dấu chương đang đọc ---------- */
+  (function () {
+    const links = $$(".chapters-nav a");
+    if (!links.length || !("IntersectionObserver" in window)) return;
+    const byId = new Map(links.map((a) => [a.getAttribute("href").slice(1), a]));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        links.forEach((a) => a.classList.remove("is-active"));
+        const a = byId.get(en.target.id);
+        if (a) a.classList.add("is-active");
+      });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    byId.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+  })();
+
+  /* ---------- Giải thưởng & chứng nhận: slider vuốt/bấm, nút chọn năm ---------- */
+  $$("[data-awslider]").forEach((root) => {
+    const vp = $(".awslider__viewport", root);
+    const slides = $$(".awslide", root);
+    if (!vp || !slides.length) return;
+    const cur = $("[data-aw-cur]", root), bar = $("[data-aw-progress]", root);
+    const prev = $("[data-aw-prev]", root), next = $("[data-aw-next]", root);
+    const yearBox = $(".awslider__years", root);
+    const pad = (n) => String(n).padStart(2, "0");
+    let idx = 0;
+    const years = [];
+    slides.forEach((s, i) => { const y = s.dataset.year; if (y && !years.some((o) => o.y === y)) years.push({ y, i }); });
+    const yBtns = years.map(({ y, i }) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "awslider__year";
+      b.textContent = y;
+      b.addEventListener("click", () => go(i));
+      yearBox.appendChild(b);
+      return b;
+    });
+    function render() {
+      cur.textContent = pad(idx + 1);
+      bar.style.width = ((idx + 1) / slides.length) * 100 + "%";
+      prev.disabled = idx === 0;
+      next.disabled = idx === slides.length - 1;
+      const y = slides[idx].dataset.year;
+      yBtns.forEach((b) => { const on = b.textContent === y; b.classList.toggle("is-active", on); b.setAttribute("aria-pressed", String(on)); });
+      slides.forEach((s, k) => s.toggleAttribute("inert", k !== idx));
+    }
+    function go(i) {
+      idx = Math.max(0, Math.min(slides.length - 1, i));
+      vp.scrollTo({ left: slides[idx].offsetLeft - slides[0].offsetLeft, behavior: reduceMotion ? "auto" : "smooth" });
+      render();
+    }
+    prev.addEventListener("click", () => go(idx - 1));
+    next.addEventListener("click", () => go(idx + 1));
+    root.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(idx - 1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); go(idx + 1); }
+    });
+    let st;
+    vp.addEventListener("scroll", () => {
+      clearTimeout(st);
+      st = setTimeout(() => {
+        const i = Math.round(vp.scrollLeft / vp.clientWidth);
+        if (i !== idx) { idx = Math.max(0, Math.min(slides.length - 1, i)); render(); }
+      }, 80);
+    }, { passive: true });
+    window.addEventListener("resize", () => { vp.scrollLeft = idx * vp.clientWidth; });
+    render();
+  });
+
   /* ---------- Footer year ---------- */
   const year = $("#year");
   if (year) year.textContent = new Date().getFullYear();

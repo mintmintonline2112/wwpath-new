@@ -1,5 +1,10 @@
 """
-Đóng gói trang chủ (index.html + assets/) thành plugin WordPress "wwp-home".
+Đóng gói trang chủ (index.html + assets/) và các trang con (pages/*.html) thành plugin WordPress "wwp-home".
+
+Trang con (vd. pages/gioi-thieu.html) chỉ chứa phần nội dung giữa header và footer;
+script ghép với <head>, header, footer của index.html để tạo:
+  - gioi-thieu.html ở thư mục gốc (xem thử trên máy, đừng sửa tay)
+  - templates/gioi-thieu.php trong plugin (dùng chung parts/header.php, parts/footer.php)
 
 Chạy:  python wordpress/build.py
 Kết quả: dist/wwp-home/ và dist/wwp-home.zip (upload qua Plugins → Add New → Upload Plugin,
@@ -31,7 +36,7 @@ def replace_once(text, pattern, repl, label, flags=re.S):
     return new
 
 
-def build_template(html):
+def build_template(html, is_home=True):
     # 1. <head>: để WordPress (Rank Math, LiteSpeed, analytics…) tự in thẻ qua wp_head()
     html = replace_once(
         html, r"\A.*?<body>\n",
@@ -50,31 +55,34 @@ def build_template(html):
         "head",
     )
 
-    # 2. WWP Insights → bài viết động từ WordPress
-    html = replace_once(
-        html, r"    <!-- ============ HERO: WWP INSIGHTS.*?\n    </section>\n",
-        "<?php include __DIR__ . '/parts/insights.php'; ?>\n",
-        "WWP Insights",
-    )
+    # 2. WWP Insights → bài viết động từ WordPress (chỉ trang chủ)
+    if is_home:
+        html = replace_once(
+            html, r"    <!-- ============ HERO: WWP INSIGHTS.*?\n    </section>\n",
+            "<?php include __DIR__ . '/parts/insights.php'; ?>\n",
+            "WWP Insights",
+        )
 
     # 3. Form đặt lịch → Contact Form 7
-    html = replace_once(
-        html, r'<form class="form reveal" id="bookingForm".*?</form>',
-        '<div class="form reveal" id="bookingForm-wrap">\n'
-        '          <h3 class="form__title">Đặt lịch tư vấn riêng</h3>\n'
-        '          <?php echo wwp_home_form(); // phpcs:ignore ?>\n'
-        '          <p class="form__legal">Khi gửi thông tin, bạn đồng ý với '
-        '<a href="<?php echo esc_url( home_url( \'/chinh-sach-quyen-rieng-tu/\' ) ); ?>">Chính sách quyền riêng tư</a> của Worldwide Path.</p>\n'
-        '        </div>',
-        "form",
-    )
+    if 'id="bookingForm"' in html:
+        html = replace_once(
+            html, r'<form class="form reveal" id="bookingForm".*?</form>',
+            '<div class="form reveal" id="bookingForm-wrap">\n'
+            '          <h3 class="form__title">Đặt lịch tư vấn riêng</h3>\n'
+            '          <?php echo wwp_home_form(); // phpcs:ignore ?>\n'
+            '          <p class="form__legal">Khi gửi thông tin, bạn đồng ý với '
+            '<a href="<?php echo esc_url( home_url( \'/chinh-sach-quyen-rieng-tu/\' ) ); ?>">Chính sách quyền riêng tư</a> của Worldwide Path.</p>\n'
+            '        </div>',
+            "form",
+        )
 
     # 3b. Sự kiện & Hội thảo → sắp diễn ra (Settings) + đã tổ chức (bài trong chuyên mục)
-    html = replace_once(
-        html, r'    <section class="section" id="su-kien">.*?\n    </section>\n',
-        "<?php include __DIR__ . '/parts/events.php'; ?>\n",
-        "Sự kiện",
-    )
+    if is_home:
+        html = replace_once(
+            html, r'    <section class="section" id="su-kien">.*?\n    </section>\n',
+            "<?php include __DIR__ . '/parts/events.php'; ?>\n",
+            "Sự kiện",
+        )
 
     # 4. Script: plugin tự nạp main.js; thêm wp_footer()
     html = replace_once(html, r'\s*<script src="assets/js/main\.js" defer></script>', "", "script main.js")
@@ -256,6 +264,31 @@ def build_header_js(js):
     return js[:a] + js[b:c] + "})();\n"
 
 
+def assemble_page(index_html, src, name):
+    """Ghép nội dung pages/<name>.html vào khung (head, header, footer) của index.html."""
+    meta = dict(re.findall(r"<!-- @(title|description) (.*?) -->", src))
+    body = re.sub(r"^<!--(?! @section).*?-->\n", "", src, flags=re.S | re.M).lstrip("\n")  # bỏ comment ghi chú ở cột 0
+
+    def include_section(m):
+        sid = m.group(1)
+        sec = re.search(
+            rf'(?:    <!-- =+[^\n]*-->\n)?    <section\b[^>]*\bid="{sid}"[^>]*>.*?\n    </section>\n',
+            index_html, re.S)
+        if not sec:
+            fail(f"pages/{name}.html: không thấy section #{sid} trong index.html")
+        return sec.group(0)
+    body = re.sub(r"[ ]*<!-- @section ([a-z0-9-]+) -->\n?", include_section, body)
+
+    html = replace_once(index_html, r'(<main id="main">\n).*?(  </main>)',
+                        lambda m: m.group(1) + body.rstrip() + "\n" + m.group(2), "<main>")
+    if "title" in meta:
+        html = replace_once(html, r"<title>.*?</title>", lambda m: f"<title>{meta['title']}</title>", "<title>")
+    if "description" in meta:
+        html = replace_once(html, r'<meta name="description" content="[^"]*"',
+                            lambda m: f'<meta name="description" content="{meta["description"]}"', "meta description")
+    return html.replace("<head>\n", f"<head>\n  <!-- Tạo tự động từ pages/{name}.html bởi wordpress/build.py – đừng sửa tay. -->\n", 1)
+
+
 def used_images(*texts):
     names = set()
     for t in texts:
@@ -273,6 +306,27 @@ def main():
     (OUT / "templates" / "home.php").write_text(template, encoding="utf-8", newline="\n")
     (OUT / "templates" / "parts" / "header.php").write_text(header_part, encoding="utf-8", newline="\n")
     (OUT / "templates" / "parts" / "footer.php").write_text(footer_part, encoding="utf-8", newline="\n")
+
+    # Trang con: pages/<tên>.html → <tên>.html (xem thử) + templates/<tên>.php
+    pages = [(src.stem, src.read_text(encoding="utf-8")) for src in sorted((ROOT / "pages").glob("*.html"))]
+    routes = {"/": "index.html"}
+    for name, src in pages:
+        m = re.search(r"<!-- @route (\S+) -->", src)
+        if m:
+            routes[m.group(1)] = f"{name}.html"
+
+    def local_links(page_html):
+        """Bản xem thử: link https://wwpath.vn/<route> của các trang đã dựng → file .html cục bộ."""
+        def sub(m):
+            target = routes.get(m.group(1))
+            return f'href="{target}{m.group(2) or ""}"' if target else m.group(0)
+        return re.sub(r'href="https://wwpath\.vn(/[^"#]*)(#[^"]*)?"', sub, page_html)
+
+    for name, src in pages:
+        page_html = assemble_page(html, src, name)
+        page_tpl, _, _ = build_template(page_html, is_home=False)
+        (OUT / "templates" / f"{name}.php").write_text(page_tpl, encoding="utf-8", newline="\n")
+        (ROOT / f"{name}.html").write_text(local_links(page_html), encoding="utf-8", newline="\n")
 
     (OUT / "assets" / "css").mkdir(parents=True, exist_ok=True)
     (OUT / "assets" / "js").mkdir(parents=True, exist_ok=True)

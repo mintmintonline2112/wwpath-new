@@ -1,0 +1,608 @@
+<!--
+  Trang Giới thiệu – CHỈ phần nội dung giữa header và footer.
+  Header, footer, <head>, icon sprite lấy từ index.html khi chạy: python wordpress/build.py
+  → sinh gioi-thieu.html (xem thử trên máy) + templates/gioi-thieu.php (plugin WordPress).
+  "@section lien-he" = chèn nguyên section #lien-he (form đặt lịch) từ index.html.
+  "@route" = đường dẫn trang trên wwpath.vn (bản xem thử đổi link này thành file .html cục bộ).
+-->
+<!-- @route /gioi-thieu/ -->
+<!-- @title Giới thiệu Worldwide Path – Tầm nhìn của bạn, chuyên môn của chúng tôi -->
+<!-- @description Worldwide Path được xây dựng bởi hai góc nhìn: kinh nghiệm di trú và tư duy đầu tư, giúp các gia đình Việt hoạch định tương lai tại Mỹ với rủi ro được nhìn rõ từ đầu. -->
+
+    <!-- ============ MỞ ĐẦU ============ -->
+    <section class="phero" aria-labelledby="phero-title">
+      <img class="phero__bg" src="assets/img/about-hero-hcmc.jpg" alt="" width="1500" height="999" fetchpriority="high" />
+      <div class="phero__shade" aria-hidden="true"></div>
+      <div class="container phero__inner">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="https://wwpath.vn/">Trang chủ</a><svg class="ic ic--sm" aria-hidden="true"><use href="#i-chevron"/></svg><span aria-current="page">Về Worldwide Path</span>
+        </nav>
+        <h1 class="phero__title" id="phero-title">Tầm nhìn của bạn, <span>chuyên môn của chúng tôi</span></h1>
+        <p class="phero__lead">Worldwide Path được xây dựng bởi hai góc nhìn: kinh nghiệm di trú và tư duy đầu tư. Cùng nhau, chúng tôi giúp các gia đình Việt hoạch định tương lai tại Mỹ với rủi ro được nhìn rõ từ đầu.</p>
+        <div class="phero__cta">
+          <a href="#lien-he" class="btn btn--gold">Đặt lịch tư vấn<svg class="ic"><use href="#i-arrow"/></svg></a>
+          <a href="tel:0901193378" class="btn btn--ghost"><svg class="ic"><use href="#i-phone"/></svg>Hotline 090 119 3378</a>
+        </div>
+        <ul class="pnav" aria-label="Trong trang này">
+          <li><a href="#cau-chuyen">Câu chuyện thương hiệu</a></li>
+          <li><a href="#tam-nhin">Tầm nhìn – Sứ mệnh – Giá trị cốt lõi</a></li>
+          <li><a href="#ly-do">Lý do chọn Worldwide Path</a></li>
+          <li><a href="#doi-ngu">Đội ngũ &amp; đối tác</a></li>
+          <li><a href="#giai-thuong">Giải thưởng &amp; Chứng nhận</a></li>
+          <li><a href="#truyen-thong">Dấu ấn truyền thông</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 1. CÂU CHUYỆN THƯƠNG HIỆU: NHỮNG NGƯỜI ĐỨNG SAU ============ -->
+    <section class="section section--white" id="cau-chuyen">
+      <div class="container">
+        <div class="section-head section-head--center section-head--wide reveal">
+          <h2 class="h2">Những người đứng sau Worldwide Path</h2>
+        </div>
+        <div class="founders">
+          <article class="founder reveal">
+            <a class="founder__photo" href="https://wwpath.vn/gioi-thieu/jaclyn-do/" tabindex="-1" aria-hidden="true"><img src="assets/img/leader-jaclyn-do.jpg" alt="" width="800" height="1200" loading="lazy" /></a>
+            <div class="founder__body">
+              <h3 class="founder__title">Hành trình của người dẫn lối</h3>
+              <p class="founder__name"><b>Jaclyn Do</b><span>Founder</span></p>
+              <!-- TODO: Câu quote của chị Jaclyn (đang chờ nội dung) -->
+              <p class="founder__desc">Từ trải nghiệm định cư của chính mình, chị Jaclyn thành lập Worldwide Path để đồng hành cùng các gia đình Việt qua từng bước của hành trình, từ hồ sơ đầu tiên đến những năm đầu ở Mỹ.</p>
+              <a href="https://wwpath.vn/gioi-thieu/jaclyn-do/" class="link-arrow">Đọc câu chuyện<span class="sr-only"> của Jaclyn Do</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+            </div>
+          </article>
+          <article class="founder reveal">
+            <a class="founder__photo" href="https://wwpath.vn/gioi-thieu/sean-truong/" tabindex="-1" aria-hidden="true"><img src="assets/img/leader-sean-truong.jpg" alt="" width="800" height="1200" loading="lazy" /></a>
+            <div class="founder__body">
+              <h3 class="founder__title">Góc nhìn của nhà đầu tư</h3>
+              <p class="founder__name"><b>Sean Truong</b><span>CEO</span></p>
+              <!-- TODO: Câu quote của anh Sean (đang chờ nội dung) -->
+              <p class="founder__desc">Với nền tảng đầu tư, thương mại quốc tế và chiến lược kinh doanh, anh Sean định hướng Worldwide Path phát triển thành một hệ sinh thái di trú và đầu tư toàn cầu.</p>
+              <a href="https://wwpath.vn/gioi-thieu/sean-truong/" class="link-arrow">Đọc câu chuyện<span class="sr-only"> của Sean Truong</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2. TẦM NHÌN – SỨ MỆNH – GIÁ TRỊ CỐT LÕI ============ -->
+    <section class="section" id="tam-nhin">
+      <div class="container">
+        <div class="why__intro vm-intro reveal">
+          <h2 class="h2"><span class="nowrap">Tầm nhìn – Sứ mệnh –</span> <span class="nowrap">Giá trị cốt lõi</span></h2>
+          <div class="why__intro-side">
+            <p class="vm-lead">Mỗi quyết định di trú ảnh hưởng đến tài sản và nhiều thế hệ. Vì vậy chúng tôi làm việc theo những nguyên tắc không thay đổi.</p>
+            <!-- TODO: thay [xx] bằng số năm kinh nghiệm thật -->
+            <p>Với nền tảng hơn [xx] năm kinh nghiệm đầu tư, vận hành doanh nghiệp và sinh sống tại Mỹ của đội ngũ lãnh đạo, Worldwide Path xây dựng hệ sinh thái toàn diện, lấy nhà đầu tư làm trung tâm, kết hợp chuyên môn về đầu tư, di trú, kinh doanh quốc tế và an cư. Chúng tôi chú trọng thẩm định, quản trị rủi ro và cá nhân hóa lộ trình, đồng hành cùng nhà đầu tư trước, trong và sau định cư, hướng đến giá trị bền vững cho cả gia đình và thế hệ kế tiếp.</p>
+          </div>
+        </div>
+        <div class="vm-pair">
+          <article class="vm-card reveal">
+            <span class="vm-card__icon"><svg class="ic"><use href="#i-eye"/></svg></span>
+            <h3>Tầm nhìn</h3>
+            <p>Trở thành hệ sinh thái đầu tư và định cư toàn cầu mà các gia đình Việt tin cậy cho những quyết định mang tính thế hệ.</p>
+          </article>
+          <article class="vm-card reveal">
+            <span class="vm-card__icon"><svg class="ic"><use href="#i-target"/></svg></span>
+            <h3>Sứ mệnh</h3>
+            <p>Giúp nhà đầu tư chọn đúng hướng đi dựa trên dữ liệu, kiểm soát rủi ro ở từng bước và chuẩn bị cho cuộc sống sau định cư.</p>
+          </article>
+        </div>
+        <h3 class="subhead reveal"><svg class="ic"><use href="#i-gem"/></svg>Giá trị cốt lõi</h3>
+        <ol class="why__grid principles">
+          <li class="why__card reveal">
+            <div class="why__top"><span class="why__icon"><svg class="ic"><use href="#i-users"/></svg></span><span class="why__num" aria-hidden="true">01</span></div>
+            <h3>Người trong cuộc, không phải người đứng ngoài</h3>
+            <p>Đội ngũ cố vấn có hơn 20 năm kinh nghiệm trong logistics, thương mại quốc tế và vận hành doanh nghiệp, nhiều năm sinh sống và làm việc tại Mỹ. Chúng tôi đang trực tiếp sống, kinh doanh và đầu tư trong chính hệ sinh thái mà mình tư vấn.</p>
+          </li>
+          <li class="why__card reveal">
+            <div class="why__top"><span class="why__icon"><svg class="ic"><use href="#i-file"/></svg></span><span class="why__num" aria-hidden="true">02</span></div>
+            <h3>Hiểu cả ba lớp của một hồ sơ định cư</h3>
+            <p>Một hồ sơ định cư Mỹ cần đúng ở cả ba lớp: luật di trú, dòng tiền đầu tư, và khả năng vận hành thực tế sau khi sang Mỹ. Chúng tôi không dừng ở lớp hồ sơ giấy tờ, mà làm việc cùng nhà đầu tư trên cả ba lớp.</p>
+          </li>
+          <li class="why__card reveal">
+            <div class="why__top"><span class="why__icon"><svg class="ic"><use href="#i-chart"/></svg></span><span class="why__num" aria-hidden="true">03</span></div>
+            <h3>Thẩm định kế hoạch đầu tư trước khi bàn chuyện visa</h3>
+            <p>Chúng tôi đánh giá kế hoạch đầu tư trước, visa sau.</p>
+            <p><b>Với EB-5:</b> cấu trúc bảo vệ vốn, khả năng tạo việc làm, năng lực chủ đầu tư, kế hoạch hoàn vốn và mức độ phù hợp với mục tiêu của từng gia đình.</p>
+            <p><b>Với L-1 và EB-1C:</b> khả năng vận hành doanh nghiệp tại Mỹ, mô hình mở rộng, nhân sự, thị trường và tính bền vững của kế hoạch kinh doanh.</p>
+          </li>
+          <li class="why__card reveal">
+            <div class="why__top"><span class="why__icon"><svg class="ic"><use href="#i-globe"/></svg></span><span class="why__num" aria-hidden="true">04</span></div>
+            <h3>Mạng lưới chuyên gia thực chiến tại Mỹ</h3>
+            <p>Luật sư di trú, kế toán CPA, môi giới, ngân hàng cho vay, Trung tâm vùng, chuyên gia thẩm định dự án và đối tác vận hành. Tất cả làm việc trực tiếp với Worldwide Path trong từng hồ sơ.</p>
+          </li>
+          <li class="why__card reveal">
+            <div class="why__top"><span class="why__icon"><svg class="ic"><use href="#i-shield"/></svg></span><span class="why__num" aria-hidden="true">05</span></div>
+            <h3>Nhìn thấy những rủi ro nhà đầu tư Việt thường bỏ sót</h3>
+            <p>Vì đã tự đi qua hành trình định cư, đầu tư và vận hành doanh nghiệp tại Mỹ, chúng tôi hiểu những rủi ro chỉ lộ ra khi đã ở trong cuộc. Nhà đầu tư được chuẩn bị cho những rủi ro đó từ trước, thay vì đối mặt khi đã muộn.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 2b. HỆ SINH THÁI DỊCH VỤ: 4 TRỤ CỘT ============ -->
+    <section class="section section--white" id="dich-vu">
+      <div class="container">
+        <div class="section-head section-head--center section-head--wide reveal">
+          <h2 class="h2">Hệ sinh thái dịch vụ di trú toàn diện</h2>
+          <p class="section-head__desc">Bốn trụ cột dịch vụ phối hợp trong cùng một hành trình, để nhà đầu tư được hỗ trợ liền mạch từ lúc cân nhắc lựa chọn đến khi ổn định cuộc sống sau định cư.</p>
+        </div>
+        <ul class="eco eco--4">
+          <li class="eco__card reveal">
+            <div class="eco__img"><img src="assets/img/eco-dinh-cu-my.jpg" alt="Tư vấn đầu tư định cư" loading="lazy" width="1000" height="667" /><span class="eco__no">01</span></div>
+            <div class="eco__body">
+              <h3>Tư vấn đầu tư định cư</h3>
+              <p>Tư vấn các chương trình định cư Mỹ (EB-5, EB-1A, EB-1C, EB-3, L-1, E-2), quốc tịch thứ hai (Grenada, Thổ Nhĩ Kỳ) và cư trú châu Âu (Hy Lạp, Síp).</p>
+              <ul class="checks">
+                <li><svg class="ic ic--sm"><use href="#i-check"/></svg>Đánh giá điều kiện của nhà đầu tư với từng chương trình</li>
+                <li><svg class="ic ic--sm"><use href="#i-check"/></svg>So sánh lộ trình theo thời gian, chi phí và rủi ro</li>
+                <li><svg class="ic ic--sm"><use href="#i-check"/></svg>Hướng dẫn chuẩn bị hồ sơ chứng minh nguồn tiền hợp pháp</li>
+              </ul>
+            </div>
+          </li>
+          <li class="eco__card reveal">
+            <div class="eco__img"><img src="assets/img/eco-eb5.jpg" alt="Thẩm định dự án EB-5" loading="lazy" width="800" height="600" /><span class="eco__no">02</span></div>
+            <div class="eco__body">
+              <h3>Thẩm định dự án EB-5</h3>
+              <p>Đánh giá dự án EB-5 tại Mỹ trước khi giới thiệu tới nhà đầu tư: năng lực Trung tâm vùng, cấu trúc dự án, khả năng tạo việc làm và kế hoạch hoàn vốn.</p>
+              <ul class="checks">
+                <li><svg class="ic ic--sm"><use href="#i-check"/></svg>Rà soát báo cáo tạo việc làm và tác động kinh tế</li>
+                <li><svg class="ic ic--sm"><use href="#i-check"/></svg>Đánh giá cấu trúc tài chính và xác nhận vùng TEA</li>
+                <li><svg class="ic ic--sm"><use href="#i-check"/></svg>Theo dõi tiến độ dự án sau khi đầu tư</li>
+              </ul>
+            </div>
+          </li>
+          <li class="eco__card reveal">
+            <div class="eco__img"><img src="assets/img/eco-doanh-nghiep-my.jpg" alt="Thành lập doanh nghiệp tại Mỹ" loading="lazy" width="1000" height="738" /><span class="eco__no">03</span></div>
+            <div class="eco__body">
+              <h3>Thành lập doanh nghiệp tại Mỹ</h3>
+              <p>Hỗ trợ doanh nhân Việt Nam mở rộng kinh doanh sang Mỹ, từ chọn cấu trúc pháp lý đến đăng ký, kế toán và thuế, phối hợp cùng luật sư và kế toán CPA đối tác.</p>
+              <ul class="checks">
+                <li><svg class="ic ic--sm"><use href="#i-check"/></svg>Lựa chọn LLC, C-Corp hoặc cấu trúc phù hợp</li>
+                <li><svg class="ic ic--sm"><use href="#i-check"/></svg>Đăng ký EIN, ITIN và mở tài khoản ngân hàng Mỹ</li>
+                <li><svg class="ic ic--sm"><use href="#i-check"/></svg>Kết nối CPA cho thuế liên bang và tiểu bang</li>
+              </ul>
+            </div>
+          </li>
+          <li class="eco__card reveal">
+            <div class="eco__img"><img src="assets/img/eco-an-cu-my.jpg" alt="Đồng hành hậu định cư" loading="lazy" width="1000" height="667" /><span class="eco__no">04</span></div>
+            <div class="eco__body">
+              <h3>Đồng hành hậu định cư</h3>
+              <p>Giúp gia đình ổn định cuộc sống tại Mỹ: nhà ở, trường học cho con, tài khoản ngân hàng, tín dụng và thuế.</p>
+              <ul class="checks">
+                <li><svg class="ic ic--sm"><use href="#i-check"/></svg>Tư vấn chọn khu vực sống, thuê hoặc mua nhà</li>
+                <li><svg class="ic ic--sm"><use href="#i-check"/></svg>Hỗ trợ chọn trường và thủ tục nhập học</li>
+                <li><svg class="ic ic--sm"><use href="#i-check"/></svg>Hướng dẫn xây dựng điểm tín dụng, kết nối chuyên gia thuế</li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+        <figure class="manifesto reveal">
+          <svg class="ic manifesto__mark" aria-hidden="true"><use href="#i-quote"/></svg>
+          <blockquote><p>Mỗi gia đình chúng tôi đồng hành đều có một lộ trình riêng, được xây dựng từ tình hình tài chính, mục tiêu của các thế hệ và mức độ chấp nhận rủi ro của chính gia đình đó.</p></blockquote>
+          <figcaption>Worldwide Path · Tầm nhìn của bạn, chuyên môn của chúng tôi</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ 3. LÝ DO CHỌN WORLDWIDE PATH ============ -->
+    <section class="section" id="ly-do">
+      <div class="container">
+        <div class="section-head section-head--center section-head--wide reveal">
+          <h2 class="h2">Định cư là quyết định tài chính,<br>không chỉ là một tấm visa</h2>
+          <p class="section-head__desc">Chúng tôi bắt đầu bằng việc đánh giá rủi ro của hồ sơ và dự án, rồi mới bàn đến chương trình.</p>
+        </div>
+        <div class="subrow reveal">
+          <h3 class="subhead"><svg class="ic"><use href="#i-check"/></svg>6 lý do chọn Worldwide Path</h3>
+          <p>Sáu nguyên tắc chúng tôi giữ trong mọi giai đoạn của hành trình, từ buổi tư vấn đầu tiên đến khi gia đình ổn định ở quốc gia mới.</p>
+        </div>
+        <ul class="vmv vmv--6">
+          <li class="vmv__item reveal">
+            <span class="vmv__icon"><svg class="ic"><use href="#i-shield"/></svg></span><span class="vmv__num" aria-hidden="true">01</span>
+            <h3>Rủi ro được phân tích trước</h3>
+            <p>Trước khi nói đến cơ hội, chúng tôi phân tích rủi ro pháp lý, rủi ro dự án và rủi ro tài chính trong từng hồ sơ.</p>
+          </li>
+          <li class="vmv__item reveal">
+            <span class="vmv__icon"><svg class="ic"><use href="#i-globe"/></svg></span><span class="vmv__num" aria-hidden="true">02</span>
+            <h3>Hệ sinh thái đối tác</h3>
+            <p>Kết nối nhà đầu tư với luật sư di trú, Trung tâm vùng, ngân hàng và đối tác bất động sản tại Mỹ và châu Âu.</p>
+          </li>
+          <li class="vmv__item reveal">
+            <span class="vmv__icon"><svg class="ic"><use href="#i-heart"/></svg></span><span class="vmv__num" aria-hidden="true">03</span>
+            <h3>Đồng hành dài hạn</h3>
+            <p>Lộ trình được tính cho cả gia đình, từ giai đoạn hồ sơ đến khi an cư ổn định và các thế hệ tiếp theo.</p>
+          </li>
+          <li class="vmv__item reveal">
+            <span class="vmv__icon"><svg class="ic"><use href="#i-eye"/></svg></span><span class="vmv__num" aria-hidden="true">04</span>
+            <h3>Minh bạch từ đầu</h3>
+            <p>Cấu trúc dự án, tài liệu thẩm định và chi phí dịch vụ được công khai ngay từ buổi tư vấn đầu tiên.</p>
+          </li>
+          <li class="vmv__item reveal">
+            <span class="vmv__icon"><svg class="ic"><use href="#i-chart"/></svg></span><span class="vmv__num" aria-hidden="true">05</span>
+            <h3>Tư vấn dựa trên dữ liệu</h3>
+            <p>Theo dõi Visa Bulletin, chính sách USCIS và thị trường để tư vấn theo thông tin mới nhất.</p>
+          </li>
+          <li class="vmv__item reveal">
+            <span class="vmv__icon"><svg class="ic"><use href="#i-lock"/></svg></span><span class="vmv__num" aria-hidden="true">06</span>
+            <h3>Một chuyên viên phụ trách riêng</h3>
+            <p>Mỗi nhà đầu tư có một chuyên viên phụ trách xuyên suốt hành trình. Thông tin hồ sơ được bảo mật.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 3b. QUY TRÌNH 5 BƯỚC ============ -->
+    <section class="section section--dark" id="quy-trinh">
+      <div class="container">
+        <div class="section-head section-head--center section-head--wide reveal">
+          <h2 class="h2 h2--light">Quy trình 5 bước<br><span>chặt chẽ và minh bạch</span></h2>
+          <p class="section-head__desc">Mỗi nhà đầu tư đồng hành cùng Worldwide Path đều đi qua một quy trình thống nhất, được thiết kế để nhận diện và kiểm soát rủi ro trước khi bước sang giai đoạn tiếp theo.</p>
+        </div>
+        <ol class="method">
+          <li class="method__step reveal">
+            <span class="method__num">01</span>
+            <div class="method__body">
+              <h3>Thẩm định hồ sơ</h3>
+              <p class="method__label">Giai đoạn khởi đầu</p>
+              <p>Đánh giá toàn diện điều kiện pháp lý, tình hình tài chính và nguồn gốc tài sản của nhà đầu tư. Xác định hồ sơ đáp ứng được chương trình nào, còn thiếu gì, trước khi đưa ra bất kỳ khuyến nghị nào.</p>
+              <ul class="tags"><li>Phiên tư vấn riêng</li><li>Thông tin được bảo mật</li></ul>
+            </div>
+          </li>
+          <li class="method__step reveal">
+            <span class="method__num">02</span>
+            <div class="method__body">
+              <h3>Tư vấn lộ trình</h3>
+              <p class="method__label">Định hướng chiến lược</p>
+              <p>So sánh các chương trình phù hợp dựa trên mục tiêu của gia đình, mức độ chấp nhận rủi ro và khả năng tài chính. Trình bày phương án đề xuất kèm phân tích ưu, nhược điểm của từng lựa chọn.</p>
+              <ul class="tags"><li>Báo cáo so sánh nhiều chương trình</li><li>Ước tính thời gian và chi phí</li></ul>
+            </div>
+          </li>
+          <li class="method__step reveal">
+            <span class="method__num">03</span>
+            <div class="method__body">
+              <h3>Chuẩn bị và nộp hồ sơ</h3>
+              <p class="method__label">Triển khai hồ sơ</p>
+              <p>Phối hợp luật sư di trú Hoa Kỳ chuẩn bị và nộp hồ sơ I-526E hoặc mẫu đơn tương ứng với từng chương trình. Với EB-5, dự án được thẩm định kỹ trước khi nhà đầu tư chuyển vốn.</p>
+              <ul class="tags"><li>Luật sư di trú đối tác tại Mỹ</li><li>Thẩm định dự án trước khi đầu tư</li></ul>
+            </div>
+          </li>
+          <li class="method__step reveal">
+            <span class="method__num">04</span>
+            <div class="method__body">
+              <h3>Quản lý hồ sơ với USCIS</h3>
+              <p class="method__label">Theo dõi tiến trình</p>
+              <p>Cập nhật tiến trình xét duyệt, phối hợp luật sư trả lời yêu cầu bổ sung (RFE, NOID), theo dõi Visa Bulletin để lên kế hoạch cho từng mốc: phỏng vấn hoặc điều chỉnh tình trạng, thẻ xanh có điều kiện, và hồ sơ I-829 xóa điều kiện.</p>
+              <ul class="tags"><li>Báo cáo định kỳ cho khách hàng</li><li>Phối hợp xử lý RFE, NOID</li></ul>
+            </div>
+          </li>
+          <li class="method__step reveal">
+            <span class="method__num">05</span>
+            <div class="method__body">
+              <h3>Hỗ trợ hậu định cư</h3>
+              <p class="method__label">Đồng hành dài hạn</p>
+              <p>Giúp gia đình ổn định cuộc sống tại Mỹ: nhà ở, trường học cho con, xây dựng tín dụng, kết nối chuyên gia thuế và hỗ trợ mở rộng kinh doanh. Mối quan hệ không dừng lại khi có thẻ xanh, mà tiếp tục qua các thế hệ.</p>
+              <ul class="tags"><li>Mạng lưới đối tác tại Mỹ</li><li>Đồng hành nhiều thế hệ</li></ul>
+            </div>
+          </li>
+        </ol>
+        <p class="page-note page-note--light reveal">Không có lộ trình định cư nào giống nhau.<br><strong>Vì vậy, chúng tôi không bán giải pháp đóng gói. Chúng tôi thiết kế lộ trình riêng cho từng gia đình.</strong></p>
+      </div>
+    </section>
+
+    <!-- ============ 4. ĐỘI NGŨ & ĐỐI TÁC ============ -->
+    <!-- TODO: thay các thẻ "Đang cập nhật" bằng tên, ảnh thật; data-skills = lĩnh vực chuyên môn (ngăn cách bằng |) -->
+    <section class="section section--team" id="doi-ngu">
+      <div class="container">
+        <div class="section-head section-head--center section-head--wide reveal">
+          <h2 class="h2">Đội ngũ &amp; đối tác</h2>
+          <p class="section-head__desc">Mỗi hồ sơ được đánh giá, kiểm soát rủi ro và theo dõi bởi đúng người: từ ban lãnh đạo, đội ngũ tư vấn và xử lý hồ sơ, đến mạng lưới luật sư và đối tác quốc tế.</p>
+        </div>
+        <div class="tabs team">
+          <div class="tabs__list team__tabs" role="tablist" aria-label="Nhóm đội ngũ">
+            <button role="tab" id="tab-lanh-dao" aria-controls="panel-lanh-dao" aria-selected="true">Ban lãnh đạo</button>
+            <button role="tab" id="tab-tu-van" aria-controls="panel-tu-van" aria-selected="false" tabindex="-1">Tư vấn đầu tư</button>
+            <button role="tab" id="tab-ho-so" aria-controls="panel-ho-so" aria-selected="false" tabindex="-1">Quản lý hồ sơ</button>
+            <button role="tab" id="tab-luat-su" aria-controls="panel-luat-su" aria-selected="false" tabindex="-1">Luật sư đối tác<span class="tab-tag">Đối tác</span></button>
+            <button role="tab" id="tab-eb5" aria-controls="panel-eb5" aria-selected="false" tabindex="-1">Đối tác EB-5<span class="tab-tag">Đối tác</span></button>
+            <button role="tab" id="tab-co-van" aria-controls="panel-co-van" aria-selected="false" tabindex="-1">Cố vấn đầu tư<span class="tab-tag">Đối tác</span></button>
+          </div>
+
+          <div class="tabs__panel" role="tabpanel" id="panel-lanh-dao" aria-labelledby="tab-lanh-dao">
+            <div class="team__intro"><p>Định hướng chiến lược và chịu trách nhiệm cuối cùng về chất lượng tư vấn của Worldwide Path.</p><span>2 thành viên</span></div>
+            <ul class="team__grid team__grid--lead">
+              <li class="tlead">
+                <div class="tlead__photo"><img src="assets/img/leader-sean-truong.jpg" alt="Sean Truong – CEO Worldwide Path" width="800" height="1200" loading="lazy" /></div>
+                <div class="tlead__body">
+                  <h3>Sean Truong</h3>
+                  <p class="tcard__role">CEO</p>
+                  <ul class="tags"><li>Chiến lược phát triển hệ sinh thái di trú</li><li>Quan hệ đối tác quốc tế</li><li>Quản trị chất lượng tư vấn</li><li>Private meeting với nhà đầu tư</li></ul>
+                  <a href="https://wwpath.vn/gioi-thieu/sean-truong/" class="link-arrow">Đọc câu chuyện<span class="sr-only"> của Sean Truong</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+                </div>
+              </li>
+              <li class="tlead">
+                <div class="tlead__photo"><img src="assets/img/leader-jaclyn-do.jpg" alt="Jaclyn Do – Founder Worldwide Path" width="800" height="1200" loading="lazy" /></div>
+                <div class="tlead__body">
+                  <h3>Jaclyn Do</h3>
+                  <p class="tcard__role">Founder</p>
+                  <ul class="tags"><li>Tầm nhìn và giá trị thương hiệu</li><li>Tư vấn định cư gia đình</li><li>Lộ trình tài chính và hậu định cư</li><li>Mạng lưới đối tác tại Mỹ</li></ul>
+                  <a href="https://wwpath.vn/gioi-thieu/jaclyn-do/" class="link-arrow">Đọc câu chuyện<span class="sr-only"> của Jaclyn Do</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="tabs__panel" role="tabpanel" id="panel-tu-van" aria-labelledby="tab-tu-van" hidden data-group="Tư vấn đầu tư">
+            <div class="team__intro"><p>Đánh giá mục tiêu, năng lực tài chính và khẩu vị rủi ro của nhà đầu tư trước khi đề xuất chương trình phù hợp.</p><span>4 thành viên</span></div>
+            <ul class="team__grid">
+              <li><button class="tcard" type="button" data-skills="EB-5|E-2|Đánh giá năng lực tài chính"><span class="tcard__photo"><svg class="tcard__sil" viewBox="0 0 200 180" aria-hidden="true"><circle cx="100" cy="62" r="36"/><path d="M28 180c4-44 34-70 72-70s68 26 72 70z"/></svg><span class="tcard__ph">Ảnh đang cập nhật</span></span><span class="tcard__body"><b class="tcard__name is-empty">Đang cập nhật</b><span class="tcard__role">Giám đốc Tư vấn Đầu tư</span><span class="tcard__more">Xem hồ sơ<svg class="ic ic--sm"><use href="#i-arrow"/></svg></span></span></button></li>
+              <li><button class="tcard" type="button" data-skills="EB-5|EB-1C / L-1|Kế hoạch kinh doanh tại Mỹ"><span class="tcard__photo"><svg class="tcard__sil" viewBox="0 0 200 180" aria-hidden="true"><circle cx="100" cy="62" r="36"/><path d="M28 180c4-44 34-70 72-70s68 26 72 70z"/></svg><span class="tcard__ph">Ảnh đang cập nhật</span></span><span class="tcard__body"><b class="tcard__name is-empty">Đang cập nhật</b><span class="tcard__role">Chuyên gia Tư vấn Cấp cao | EB-5 &amp; EB-1C</span><span class="tcard__more">Xem hồ sơ<svg class="ic ic--sm"><use href="#i-arrow"/></svg></span></span></button></li>
+              <li><button class="tcard" type="button" data-skills="Định cư châu Âu|Quốc tịch Caribbean|So sánh chương trình"><span class="tcard__photo"><svg class="tcard__sil" viewBox="0 0 200 180" aria-hidden="true"><circle cx="100" cy="62" r="36"/><path d="M28 180c4-44 34-70 72-70s68 26 72 70z"/></svg><span class="tcard__ph">Ảnh đang cập nhật</span></span><span class="tcard__body"><b class="tcard__name is-empty">Đang cập nhật</b><span class="tcard__role">Chuyên gia Tư vấn | Lộ trình toàn cầu</span><span class="tcard__more">Xem hồ sơ<svg class="ic ic--sm"><use href="#i-arrow"/></svg></span></span></button></li>
+              <li><button class="tcard" type="button" data-skills="Workshop &amp; hội thảo|Chăm sóc nhà đầu tư|Kết nối chuyên gia"><span class="tcard__photo"><svg class="tcard__sil" viewBox="0 0 200 180" aria-hidden="true"><circle cx="100" cy="62" r="36"/><path d="M28 180c4-44 34-70 72-70s68 26 72 70z"/></svg><span class="tcard__ph">Ảnh đang cập nhật</span></span><span class="tcard__body"><b class="tcard__name is-empty">Đang cập nhật</b><span class="tcard__role">Chuyên viên Phát triển Kinh doanh</span><span class="tcard__more">Xem hồ sơ<svg class="ic ic--sm"><use href="#i-arrow"/></svg></span></span></button></li>
+            </ul>
+          </div>
+
+          <div class="tabs__panel" role="tabpanel" id="panel-ho-so" aria-labelledby="tab-ho-so" hidden data-group="Quản lý hồ sơ">
+            <div class="team__intro"><p>Chuẩn bị, kiểm tra và theo dõi hồ sơ qua từng mốc xét duyệt, để nhà đầu tư luôn biết hồ sơ đang ở đâu.</p><span>4 thành viên</span></div>
+            <ul class="team__grid">
+              <li><button class="tcard" type="button" data-skills="Kiểm soát chất lượng hồ sơ|I-526E / I-829|Điều phối với luật sư"><span class="tcard__photo"><svg class="tcard__sil" viewBox="0 0 200 180" aria-hidden="true"><circle cx="100" cy="62" r="36"/><path d="M28 180c4-44 34-70 72-70s68 26 72 70z"/></svg><span class="tcard__ph">Ảnh đang cập nhật</span></span><span class="tcard__body"><b class="tcard__name is-empty">Đang cập nhật</b><span class="tcard__role">Trưởng phòng Quản lý Hồ sơ</span><span class="tcard__more">Xem hồ sơ<svg class="ic ic--sm"><use href="#i-arrow"/></svg></span></span></button></li>
+              <li><button class="tcard" type="button" data-skills="Source of Funds|Truy vết dòng tiền|Hồ sơ tài chính gia đình"><span class="tcard__photo"><svg class="tcard__sil" viewBox="0 0 200 180" aria-hidden="true"><circle cx="100" cy="62" r="36"/><path d="M28 180c4-44 34-70 72-70s68 26 72 70z"/></svg><span class="tcard__ph">Ảnh đang cập nhật</span></span><span class="tcard__body"><b class="tcard__name is-empty">Đang cập nhật</b><span class="tcard__role">Chuyên viên Chứng minh Nguồn tiền</span><span class="tcard__more">Xem hồ sơ<svg class="ic ic--sm"><use href="#i-arrow"/></svg></span></span></button></li>
+              <li><button class="tcard" type="button" data-skills="Phỏng vấn NVC &amp; lãnh sự|Chuẩn bị phỏng vấn|Visa Mỹ"><span class="tcard__photo"><svg class="tcard__sil" viewBox="0 0 200 180" aria-hidden="true"><circle cx="100" cy="62" r="36"/><path d="M28 180c4-44 34-70 72-70s68 26 72 70z"/></svg><span class="tcard__ph">Ảnh đang cập nhật</span></span><span class="tcard__body"><b class="tcard__name is-empty">Đang cập nhật</b><span class="tcard__role">Chuyên viên Thủ tục Lãnh sự</span><span class="tcard__more">Xem hồ sơ<svg class="ic ic--sm"><use href="#i-arrow"/></svg></span></span></button></li>
+              <li><button class="tcard" type="button" data-skills="Nhập cảnh &amp; an cư|Trường học, nhà ở|Gỡ điều kiện thẻ xanh"><span class="tcard__photo"><svg class="tcard__sil" viewBox="0 0 200 180" aria-hidden="true"><circle cx="100" cy="62" r="36"/><path d="M28 180c4-44 34-70 72-70s68 26 72 70z"/></svg><span class="tcard__ph">Ảnh đang cập nhật</span></span><span class="tcard__body"><b class="tcard__name is-empty">Đang cập nhật</b><span class="tcard__role">Chuyên viên Hậu định cư</span><span class="tcard__more">Xem hồ sơ<svg class="ic ic--sm"><use href="#i-arrow"/></svg></span></span></button></li>
+            </ul>
+          </div>
+
+          <div class="tabs__panel" role="tabpanel" id="panel-luat-su" aria-labelledby="tab-luat-su" hidden data-group="Luật sư đối tác" data-partner="Luật sư đối tác độc lập" data-legal
+               data-disclose="Luật sư đối tác là đơn vị độc lập. Worldwide Path không cung cấp dịch vụ pháp lý; quan hệ luật sư và thân chủ được xác lập trực tiếp qua hợp đồng dịch vụ pháp lý riêng.">
+            <div class="team__intro"><p>Luật sư được cấp phép hành nghề tại Mỹ, hoạt động độc lập với WWP, đại diện pháp lý cho hồ sơ trước USCIS và rà soát rủi ro dự án.</p><span>4 thành viên</span></div>
+            <p class="team__note"><svg class="ic"><use href="#i-shield"/></svg><span>Lớp kiểm soát rủi ro độc lập: luật sư đối tác rà soát hồ sơ và tài liệu dự án theo chuẩn nghề nghiệp của mình, tách biệt với đội ngũ tư vấn của WWP.</span></p>
+            <ul class="team__grid">
+              <li><button class="tcard" type="button" data-skills="Di trú doanh nhân|I-526E / I-829|Phản hồi RFE"><span class="tcard__photo"><svg class="tcard__sil" viewBox="0 0 200 180" aria-hidden="true"><circle cx="100" cy="62" r="36"/><path d="M28 180c4-44 34-70 72-70s68 26 72 70z"/></svg><span class="tcard__ph">Ảnh đang cập nhật</span></span><span class="tcard__body"><b class="tcard__name is-empty">Đang cập nhật</b><span class="tcard__role">Luật sư Di trú | Hồ sơ I-526E, I-829</span><span class="tcard__chip">Luật sư độc lập tại Mỹ</span><span class="tcard__more">Xem hồ sơ<svg class="ic ic--sm"><use href="#i-arrow"/></svg></span></span></button></li>
+              <li><button class="tcard" type="button" data-skills="Rà soát PPM &amp; hợp đồng|Cấu trúc vốn dự án|Tuân thủ chứng khoán"><span class="tcard__photo"><svg class="tcard__sil" viewBox="0 0 200 180" aria-hidden="true"><circle cx="100" cy="62" r="36"/><path d="M28 180c4-44 34-70 72-70s68 26 72 70z"/></svg><span class="tcard__ph">Ảnh đang cập nhật</span></span><span class="tcard__body"><b class="tcard__name is-empty">Đang cập nhật</b><span class="tcard__role">Luật sư Chứng khoán &amp; Doanh nghiệp | Thẩm định dự án</span><span class="tcard__chip">Luật sư độc lập tại Mỹ</span><span class="tcard__more">Xem hồ sơ<svg class="ic ic--sm"><use href="#i-arrow"/></svg></span></span></button></li>
+              <li><button class="tcard" type="button" data-skills="Pre-immigration tax planning|Thuế thu nhập toàn cầu|Tài sản gia đình"><span class="tcard__photo"><svg class="tcard__sil" viewBox="0 0 200 180" aria-hidden="true"><circle cx="100" cy="62" r="36"/><path d="M28 180c4-44 34-70 72-70s68 26 72 70z"/></svg><span class="tcard__ph">Ảnh đang cập nhật</span></span><span class="tcard__body"><b class="tcard__name is-empty">Đang cập nhật</b><span class="tcard__role">Luật sư Thuế | Kế hoạch thuế trước định cư</span><span class="tcard__chip">Luật sư độc lập tại Mỹ</span><span class="tcard__more">Xem hồ sơ<svg class="ic ic--sm"><use href="#i-arrow"/></svg></span></span></button></li>
+              <li><button class="tcard" type="button" data-skills="L-1 / E-2|EB-1A / EB-1C|EB-3"><span class="tcard__photo"><svg class="tcard__sil" viewBox="0 0 200 180" aria-hidden="true"><circle cx="100" cy="62" r="36"/><path d="M28 180c4-44 34-70 72-70s68 26 72 70z"/></svg><span class="tcard__ph">Ảnh đang cập nhật</span></span><span class="tcard__body"><b class="tcard__name is-empty">Đang cập nhật</b><span class="tcard__role">Luật sư Di trú | Visa lao động &amp; L-1, E-2</span><span class="tcard__chip">Luật sư độc lập tại Mỹ</span><span class="tcard__more">Xem hồ sơ<svg class="ic ic--sm"><use href="#i-arrow"/></svg></span></span></button></li>
+            </ul>
+          </div>
+
+          <div class="tabs__panel" role="tabpanel" id="panel-eb5" aria-labelledby="tab-eb5" hidden data-group="Đối tác EB-5" data-partner="Đối tác độc lập" data-org
+               data-disclose="Đối tác là đơn vị độc lập. Thông tin chỉ nhằm giới thiệu, không phải lời mời chào đầu tư hay cam kết kết quả.">
+            <div class="team__intro"><p>Regional Center và chủ dự án mà WWP đã thẩm định theo bộ tiêu chí riêng trước khi giới thiệu tới nhà đầu tư.</p><span>4 đối tác</span></div>
+            <p class="team__note"><svg class="ic"><use href="#i-shield"/></svg><span>WWP trình bày tiêu chí thẩm định dự án, không cam kết lợi nhuận hay kết quả xét duyệt. Mọi quyết định đầu tư dựa trên tài liệu pháp lý chính thức của dự án.</span></p>
+            <ul class="team__grid">
+              <li><button class="tcard" type="button" data-skills="Tiêu chí TEA|Lịch sử I-829|Cấu trúc khoản vay"><span class="tcard__photo tcard__photo--logo"><span class="tcard__logo">RC</span><span class="tcard__ph">Logo đối tác</span></span><span class="tcard__body"><b class="tcard__name is-empty">Đang cập nhật</b><span class="tcard__role">Regional Center | Dự án hạ tầng</span><span class="tcard__chip">Đối tác độc lập</span><span class="tcard__more">Xem hồ sơ<svg class="ic ic--sm"><use href="#i-arrow"/></svg></span></span></button></li>
+              <li><button class="tcard" type="button" data-skills="Tiến độ xây dựng|Tạo việc làm|Kế hoạch hoàn vốn"><span class="tcard__photo tcard__photo--logo"><span class="tcard__logo">RC</span><span class="tcard__ph">Logo đối tác</span></span><span class="tcard__body"><b class="tcard__name is-empty">Đang cập nhật</b><span class="tcard__role">Regional Center | Bất động sản đô thị</span><span class="tcard__chip">Đối tác độc lập</span><span class="tcard__more">Xem hồ sơ<svg class="ic ic--sm"><use href="#i-arrow"/></svg></span></span></button></li>
+              <li><button class="tcard" type="button" data-skills="Báo cáo kinh tế|Bảo lãnh hoàn thành|Minh bạch tài chính"><span class="tcard__photo tcard__photo--logo"><span class="tcard__logo">DA</span><span class="tcard__ph">Logo đối tác</span></span><span class="tcard__body"><b class="tcard__name is-empty">Đang cập nhật</b><span class="tcard__role">Chủ dự án | Khu công nghiệp</span><span class="tcard__chip">Đối tác độc lập</span><span class="tcard__more">Xem hồ sơ<svg class="ic ic--sm"><use href="#i-arrow"/></svg></span></span></button></li>
+              <li><button class="tcard" type="button" data-skills="Quỹ dự phòng|Lịch sử dự án|Báo cáo định kỳ"><span class="tcard__photo tcard__photo--logo"><span class="tcard__logo">RC</span><span class="tcard__ph">Logo đối tác</span></span><span class="tcard__body"><b class="tcard__name is-empty">Đang cập nhật</b><span class="tcard__role">Regional Center | Khách sạn &amp; dịch vụ</span><span class="tcard__chip">Đối tác độc lập</span><span class="tcard__more">Xem hồ sơ<svg class="ic ic--sm"><use href="#i-arrow"/></svg></span></span></button></li>
+            </ul>
+          </div>
+
+          <div class="tabs__panel" role="tabpanel" id="panel-co-van" aria-labelledby="tab-co-van" hidden data-group="Cố vấn đầu tư" data-partner="Đối tác độc lập"
+               data-disclose="Đối tác là đơn vị độc lập. Thông tin chỉ nhằm giới thiệu, không phải lời mời chào đầu tư hay cam kết kết quả.">
+            <div class="team__intro"><p>Chuyên gia tài chính, kế toán và quản lý tài sản đồng hành cùng nhà đầu tư trong lộ trình tài chính và hậu định cư.</p><span>4 thành viên</span></div>
+            <ul class="team__grid">
+              <li><button class="tcard" type="button" data-skills="Khai thuế cá nhân|FBAR / FATCA|Kế hoạch thuế"><span class="tcard__photo"><svg class="tcard__sil" viewBox="0 0 200 180" aria-hidden="true"><circle cx="100" cy="62" r="36"/><path d="M28 180c4-44 34-70 72-70s68 26 72 70z"/></svg><span class="tcard__ph">Ảnh đang cập nhật</span></span><span class="tcard__body"><b class="tcard__name is-empty">Đang cập nhật</b><span class="tcard__role">Kế toán viên công chứng (CPA) | Thuế Mỹ</span><span class="tcard__chip">Đối tác độc lập</span><span class="tcard__more">Xem hồ sơ<svg class="ic ic--sm"><use href="#i-arrow"/></svg></span></span></button></li>
+              <li><button class="tcard" type="button" data-skills="Phân bổ tài sản|Chuyển tài sản ra nước ngoài|Kế thừa"><span class="tcard__photo"><svg class="tcard__sil" viewBox="0 0 200 180" aria-hidden="true"><circle cx="100" cy="62" r="36"/><path d="M28 180c4-44 34-70 72-70s68 26 72 70z"/></svg><span class="tcard__ph">Ảnh đang cập nhật</span></span><span class="tcard__body"><b class="tcard__name is-empty">Đang cập nhật</b><span class="tcard__role">Cố vấn Quản lý Tài sản</span><span class="tcard__chip">Đối tác độc lập</span><span class="tcard__more">Xem hồ sơ<svg class="ic ic--sm"><use href="#i-arrow"/></svg></span></span></button></li>
+              <li><button class="tcard" type="button" data-skills="Mua nhà an cư|Đầu tư cho thuê|Khu vực trường học"><span class="tcard__photo"><svg class="tcard__sil" viewBox="0 0 200 180" aria-hidden="true"><circle cx="100" cy="62" r="36"/><path d="M28 180c4-44 34-70 72-70s68 26 72 70z"/></svg><span class="tcard__ph">Ảnh đang cập nhật</span></span><span class="tcard__body"><b class="tcard__name is-empty">Đang cập nhật</b><span class="tcard__role">Chuyên gia Bất động sản tại Mỹ</span><span class="tcard__chip">Đối tác độc lập</span><span class="tcard__more">Xem hồ sơ<svg class="ic ic--sm"><use href="#i-arrow"/></svg></span></span></button></li>
+              <li><button class="tcard" type="button" data-skills="Thành lập công ty|Ngân hàng doanh nghiệp|Kế hoạch E-2 / L-1"><span class="tcard__photo"><svg class="tcard__sil" viewBox="0 0 200 180" aria-hidden="true"><circle cx="100" cy="62" r="36"/><path d="M28 180c4-44 34-70 72-70s68 26 72 70z"/></svg><span class="tcard__ph">Ảnh đang cập nhật</span></span><span class="tcard__body"><b class="tcard__name is-empty">Đang cập nhật</b><span class="tcard__role">Cố vấn Thành lập Doanh nghiệp tại Mỹ</span><span class="tcard__chip">Đối tác độc lập</span><span class="tcard__more">Xem hồ sơ<svg class="ic ic--sm"><use href="#i-arrow"/></svg></span></span></button></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hồ sơ chi tiết (mở khi bấm thẻ thành viên / đối tác) -->
+      <dialog class="tsheet" id="teamSheet" aria-labelledby="tsName">
+        <div class="tsheet__panel">
+          <div class="tsheet__top">
+            <span data-f="crumb"></span>
+            <button class="icon-btn" type="button" data-close aria-label="Đóng hồ sơ"><svg class="ic"><use href="#i-close"/></svg></button>
+          </div>
+          <div class="tsheet__hero">
+            <div class="tsheet__photo" data-f="photo"></div>
+            <div>
+              <p class="tsheet__badge" data-f="badge"></p>
+              <h3 id="tsName" data-f="name"></h3>
+              <p class="tsheet__role" data-f="role"></p>
+            </div>
+          </div>
+          <section class="tsheet__sec">
+            <h4>Lĩnh vực chuyên môn</h4>
+            <ul class="tags" data-f="skills"></ul>
+          </section>
+          <section class="tsheet__sec" data-f="legal" hidden>
+            <h4>Vai trò trong quản trị rủi ro</h4>
+            <ul class="tsheet__checks">
+              <li><b>Rà soát điều kiện hồ sơ</b><span>Xác định rủi ro pháp lý trước khi nhà đầu tư cam kết tài chính.</span></li>
+              <li><b>Thẩm định tài liệu dự án</b><span>Đọc PPM, hợp đồng đăng ký và cấu trúc khoản vay theo góc nhìn pháp lý.</span></li>
+              <li><b>Kiểm tra nguồn tiền</b><span>Đánh giá chuỗi chứng minh nguồn tiền trước khi nộp USCIS.</span></li>
+              <li><b>Đại diện trước USCIS</b><span>Ký và nộp hồ sơ, phản hồi RFE, theo dõi đến khi gỡ điều kiện.</span></li>
+            </ul>
+          </section>
+          <p class="tsheet__note" data-f="disclose" hidden></p>
+          <div class="tsheet__cta">
+            <p data-f="cta-text">Trao đổi riêng với chuyên gia phù hợp với hồ sơ của bạn.</p>
+            <a href="#lien-he" class="btn btn--gold" data-close data-cta>Đặt lịch đánh giá hồ sơ</a>
+          </div>
+        </div>
+      </dialog>
+    </section>
+
+    <!-- ============ 5. GIẢI THƯỞNG & CHỨNG NHẬN ============ -->
+    <!-- Thêm giải mới: chép một <li class="awslide">, đặt lên đầu danh sách (năm mới nhất trước); nút năm tự tạo từ data-year -->
+    <section class="section section--white" id="giai-thuong">
+      <div class="container">
+        <div class="section-head section-head--center reveal">
+          <h2 class="h2">Giải thưởng &amp; Chứng nhận</h2>
+          <p class="section-head__desc">Những ghi nhận từ tổ chức độc lập dành cho Worldwide Path và đội ngũ chuyên gia.</p>
+        </div>
+        <div class="awslider reveal" data-awslider>
+          <div class="awslider__years" role="group" aria-label="Chọn năm"></div>
+          <div class="awslider__viewport">
+            <ol class="awslider__track" aria-label="Giải thưởng và chứng nhận">
+              <li class="awslide" data-year="2024" aria-label="1 / 9">
+                <figure class="awslide__media"><img src="assets/img/award-uu-tien-tin-dung-2024.webp" alt="Top 10 Dịch vụ Ưu tiên Tin dùng năm 2024" width="972" height="946" /></figure>
+                <div class="awslide__info">
+                  <p class="awslide__year">2024</p>
+                  <h3 class="awslide__title">Top 10 Dịch vụ Ưu tiên Tin dùng năm 2024</h3>
+                  <dl class="awslide__meta">
+                    <div><dt>Đơn vị trao</dt><dd>Ban tổ chức Thương hiệu Việt Nam Ưu tiên Tin dùng – Tạp chí Doanh nghiệp &amp; Thương mại</dd></div>
+                    <div><dt>Ngày cấp</dt><dd>22/12/2024</dd></div>
+                  </dl>
+                  <p class="awslide__desc">Chứng nhận thương hiệu Worldwide Path, lĩnh vực Định cư và Đầu tư.</p>
+                </div>
+              </li>
+              <li class="awslide" data-year="2024" aria-label="2 / 9">
+                <figure class="awslide__media"><img src="assets/img/award-doanh-nhan-xuat-sac-2024.webp" alt="Doanh nhân Việt Nam xuất sắc 2024" width="951" height="968" loading="lazy" /></figure>
+                <div class="awslide__info">
+                  <p class="awslide__year">2024</p>
+                  <h3 class="awslide__title">Doanh nhân Việt Nam xuất sắc 2024</h3>
+                  <dl class="awslide__meta">
+                    <div><dt>Đơn vị trao</dt><dd>Ban tổ chức Vietnam Excellent Entrepreneurs – Tạp chí Doanh nghiệp &amp; Thương mại</dd></div>
+                    <div><dt>Ngày cấp</dt><dd>22/12/2024</dd></div>
+                  </dl>
+                  <p class="awslide__desc">Trao tặng doanh nhân Đỗ Kim Ngân, Founder – CEO Công ty TNHH Worldwide Path.</p>
+                </div>
+              </li>
+              <li class="awslide" data-year="2024" aria-label="3 / 9">
+                <figure class="awslide__media"><img src="assets/img/award-iiusa-2024.webp" alt="Chứng nhận hội viên IIUSA" width="1400" height="1113" loading="lazy" /></figure>
+                <div class="awslide__info">
+                  <p class="awslide__year">2024</p>
+                  <h3 class="awslide__title">Chứng nhận hội viên IIUSA</h3>
+                  <dl class="awslide__meta">
+                    <div><dt>Đơn vị trao</dt><dd>Invest in the USA (IIUSA) – Hiệp hội ngành EB-5 Hoa Kỳ</dd></div>
+                    <div><dt>Ngày cấp</dt><dd>18/03/2024</dd></div>
+                  </dl>
+                  <p class="awslide__desc">Ghi nhận tư cách hội viên và đóng góp quốc tế của Worldwide Path USA LLC.</p>
+                </div>
+              </li>
+              <li class="awslide" data-year="2022" aria-label="4 / 9">
+                <figure class="awslide__media"><img src="assets/img/award-oneworld-2022.webp" alt="Đối tác chiến lược toàn cầu" width="1400" height="1062" loading="lazy" /></figure>
+                <div class="awslide__info">
+                  <p class="awslide__year">2022</p>
+                  <h3 class="awslide__title">Đối tác chiến lược toàn cầu</h3>
+                  <dl class="awslide__meta">
+                    <div><dt>Đơn vị trao</dt><dd>OneWorld Group &amp; Suryapi</dd></div>
+                    <div><dt>Ngày cấp</dt><dd>01/10/2022</dd></div>
+                  </dl>
+                  <p class="awslide__desc">Worldwide Path USA LLC được ủy quyền là đối tác chiến lược toàn cầu.</p>
+                </div>
+              </li>
+              <li class="awslide" data-year="2021" aria-label="5 / 9">
+                <figure class="awslide__media"><img src="assets/img/award-verity-2021.webp" alt="Chứng nhận đại lý ủy quyền" width="986" height="1400" loading="lazy" /></figure>
+                <div class="awslide__info">
+                  <p class="awslide__year">2021</p>
+                  <h3 class="awslide__title">Chứng nhận đại lý ủy quyền</h3>
+                  <dl class="awslide__meta">
+                    <div><dt>Đơn vị trao</dt><dd>Verity Group International</dd></div>
+                    <div><dt>Ngày cấp</dt><dd>25/01/2021</dd></div>
+                  </dl>
+                  <p class="awslide__desc">Công ty TNHH Worldwide Path được bổ nhiệm làm đại lý ủy quyền.</p>
+                </div>
+              </li>
+              <li class="awslide" data-year="2021" aria-label="6 / 9">
+                <figure class="awslide__media"><img src="assets/img/award-goldally-2021.webp" alt="Đại lý phân phối bất động sản chính thức tại Việt Nam" width="1400" height="993" loading="lazy" /></figure>
+                <div class="awslide__info">
+                  <p class="awslide__year">2021</p>
+                  <h3 class="awslide__title">Đại lý phân phối bất động sản chính thức tại Việt Nam</h3>
+                  <dl class="awslide__meta">
+                    <div><dt>Đơn vị trao</dt><dd>Goldally Investment Group – Chủ đầu tư bất động sản định cư Hy Lạp</dd></div>
+                    <div><dt>Ngày cấp</dt><dd>2021</dd></div>
+                  </dl>
+                  <p class="awslide__desc">Worldwide Path Vietnam là đại lý chính thức của Goldally Investment Group tại Việt Nam.</p>
+                </div>
+              </li>
+              <li class="awslide" data-year="2020" aria-label="7 / 9">
+                <figure class="awslide__media"><img src="assets/img/award-eb5capital-agent-2020.webp" alt="Đại lý ủy quyền của EB5 Capital" width="1400" height="1064" loading="lazy" /></figure>
+                <div class="awslide__info">
+                  <p class="awslide__year">2020</p>
+                  <h3 class="awslide__title">Đại lý ủy quyền của EB5 Capital</h3>
+                  <dl class="awslide__meta">
+                    <div><dt>Đơn vị trao</dt><dd>EB5 Capital</dd></div>
+                    <div><dt>Ngày cấp</dt><dd>18/08/2020</dd></div>
+                  </dl>
+                  <p class="awslide__desc">Đối tác ủy quyền giới thiệu các dự án Trung tâm Vùng của EB5 Capital ở nước ngoài.</p>
+                </div>
+              </li>
+              <li class="awslide" data-year="2020" aria-label="8 / 9">
+                <figure class="awslide__media"><img src="assets/img/award-eb5capital-rc-2020.webp" alt="Đại lý chính thức chương trình EB-5" width="986" height="1400" loading="lazy" /></figure>
+                <div class="awslide__info">
+                  <p class="awslide__year">2020</p>
+                  <h3 class="awslide__title">Đại lý chính thức chương trình EB-5</h3>
+                  <dl class="awslide__meta">
+                    <div><dt>Đơn vị trao</dt><dd>EB5 Capital Regional Center – USA EB5 Immigration, LLC</dd></div>
+                    <div><dt>Ngày cấp</dt><dd>15/08/2020</dd></div>
+                  </dl>
+                  <p class="awslide__desc">Trung tâm Vùng được USCIS chỉ định, chứng nhận tại Washington D.C.</p>
+                </div>
+              </li>
+              <li class="awslide" data-year="2020" aria-label="9 / 9">
+                <figure class="awslide__media"><img src="assets/img/award-aristo-2020.webp" alt="Đối tác ủy quyền của Aristo Developers" width="986" height="1400" loading="lazy" /></figure>
+                <div class="awslide__info">
+                  <p class="awslide__year">2020</p>
+                  <h3 class="awslide__title">Đối tác ủy quyền của Aristo Developers</h3>
+                  <dl class="awslide__meta">
+                    <div><dt>Đơn vị trao</dt><dd>Aristo Developers Ltd – Pafos, Síp</dd></div>
+                    <div><dt>Ngày cấp</dt><dd>10/07/2020</dd></div>
+                  </dl>
+                  <p class="awslide__desc">Chứng nhận Worldwide Path là đối tác ủy quyền của Aristo Developers.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+          <div class="awslider__bar">
+            <p class="awslider__count" aria-live="polite"><b data-aw-cur>01</b> / <span>09</span></p>
+            <div class="awslider__progress" aria-hidden="true"><span data-aw-progress></span></div>
+            <div class="awslider__arrows">
+              <button type="button" class="awslider__btn" data-aw-prev aria-label="Giải trước"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <button type="button" class="awslider__btn" data-aw-next aria-label="Giải tiếp theo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. DẤU ẤN TRUYỀN THÔNG ============ -->
+    <section class="section" id="truyen-thong">
+      <div class="container">
+        <div class="section-head section-head--center reveal">
+          <h2 class="h2">Báo chí nói gì về chúng tôi</h2>
+          <p class="section-head__desc">Worldwide Path được báo chí ghi nhận như một hệ sinh thái tư vấn di trú và đầu tư chuyên nghiệp tại Việt Nam.</p>
+        </div>
+        <div class="wwp-press-section">
+          <div class="wwp-logo-wall reveal">
+            <div class="wwp-logo-top-accent"></div>
+            <div class="wwp-logo-grid" role="group" aria-label="Chọn báo">
+            <button type="button" class="wwp-press-logo active" data-idx="0" aria-pressed="true"><img src="assets/img/press-5.jpg" alt="Báo Diễn Đàn Doanh Nghiệp" width="250" height="63" loading="lazy" /></button>
+            <button type="button" class="wwp-press-logo" data-idx="1" aria-pressed="false"><img src="assets/img/press-6.jpg" alt="Báo Doanh Nhân và Pháp Luật" width="250" height="63" loading="lazy" /></button>
+            <button type="button" class="wwp-press-logo" data-idx="2" aria-pressed="false"><img src="assets/img/press-7.jpg" alt="Báo 24h" width="250" height="63" loading="lazy" /></button>
+            <button type="button" class="wwp-press-logo" data-idx="3" aria-pressed="false"><img src="assets/img/press-4.jpg" alt="Báo Tài Chính 24h" width="250" height="63" loading="lazy" /></button>
+            <button type="button" class="wwp-press-logo" data-idx="4" aria-pressed="false"><img src="assets/img/press-1.jpg" alt="Báo Vietstock" width="250" height="63" loading="lazy" /></button>
+            <button type="button" class="wwp-press-logo" data-idx="5" aria-pressed="false"><img src="assets/img/press-2.jpg" alt="Báo Afamily" width="250" height="63" loading="lazy" /></button>
+            </div>
+          </div>
+          <div class="wwp-quote-card reveal" id="wwpQuoteCard" aria-live="polite">
+            <div class="wwp-quote-mark" aria-hidden="true">"</div>
+            <div class="wwp-quote-inner">
+              <div class="wwp-quote-content">
+                <p class="wwp-quote-text" id="wwpQuoteText">"Worldwide Path là một trong những đơn vị tiên phong, xây dựng hệ sinh thái dịch vụ đa dạng, hoạt động theo phương châm “chuyên sâu, đồng hành và thấu hiểu”."</p>
+                <div class="wwp-quote-source-wrap">
+                  <span class="wwp-quote-divider"></span>
+                  <div>
+                    <div class="wwp-quote-source" id="wwpQuoteSource">Diễn Đàn Doanh Nghiệp</div>
+                    <div class="wwp-quote-meta" id="wwpQuoteMeta">Chuyên mục Kinh doanh · 03/2025</div>
+                  </div>
+                </div>
+              </div>
+              <a href="https://diendandoanhnghiep.vn/worldwide-path-mo-rong-co-hoi-vung-tam-tai-chinh-cho-tuong-lai-10151468.html" id="wwpQuoteLink" class="wwp-quote-cta" target="_blank" rel="noopener">
+                Đọc bài viết
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="wwp-press-nav">
+            <div class="wwp-dots" id="wwpDots"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<!-- @section lien-he -->
